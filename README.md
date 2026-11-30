@@ -44,6 +44,8 @@ Contributed to a quantitative study (N = 952) on childhood adversity, awe, anima
 
 ## Portfolio case studies
 
+- [Denk Vooruit — behavioral conversion, EU27 benchmarking and intervention design (Python + datasets)](portfolio/denk-vooruit/README.md)
+
 - [Google Pixel Tablet — public-source market, review and competitor analysis (Python + datasets)](portfolio/pixel-tablet/README.md)
 
 - [Multisensory priming and consumer choice](portfolio/multisensory-priming.md)
