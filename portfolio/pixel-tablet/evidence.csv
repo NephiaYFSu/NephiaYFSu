@@ -1,0 +1,10 @@
+source_id,source_type,source_name,price,display,productivity,app_optimization,dock_limitations,dock_benefit,summary,url
+E01,editorial,Android Authority,1,1,1,1,1,1,High additional dock cost; low refresh rate; missing first-party input accessories; app layout and hub limitations; convenient charging,https://www.androidauthority.com/google-pixel-tablet-review-3343067/
+E02,editorial,WIRED,0,1,1,0,1,1,Display limitations and missing accessories; fixed dock angle; smart display and multi-user benefits,https://www.wired.com/review/google-pixel-tablet/
+E03,editorial,TechRadar,0,1,1,1,1,1,Limited display appeal and multitasking; poor app layouts; inactive detached dock; useful home controls and audio,https://www.techradar.com/reviews/google-pixel-tablet-review-a-new-home-for-the-same-old-android
+E04,editorial,Digital Trends,1,1,1,1,1,1,Expensive accessories; low refresh rate; missing keyboard and stylus; limited apps; voice interaction friction; useful stand,https://www.digitaltrends.com/tablets/google-pixel-tablet-review/
+E05,editorial,Tweakers,1,1,1,0,1,1,High Dutch launch price; 60 Hz panel; competitors more productive; missing hub features; good bundled speaker,https://tweakers.net/reviews/11202/google-pixel-tablet-lijkt-op-een-hub-maar-is-het-niet.html
+U01,community_excerpt,Reddit owner discussion Sep 2023,0,0,1,0,0,1,Input accessories raised; some owners value media and charging dock,https://www.reddit.com/r/GooglePixel/comments/16t3bdn
+U02,community_excerpt,Reddit owner discussion Sep 2023,1,1,0,0,1,1,Price dissatisfaction and returns; choppy display; dock audio criticism; positive casual use experiences,https://www.reddit.com/r/GooglePixel/comments/1695l4d
+U03,community_excerpt,Reddit owner discussion Mar 2025,0,0,0,0,1,0,Continuing disappointment with dock features,https://www.reddit.com/r/GooglePixel/comments/1jcl0oz
+U04,retailer_excerpt,Best Buy review page 3,0,0,0,0,1,1,Limited independent dock functionality but acceptable attached sound,https://www.bestbuy.com/site/reviews/google-pixel-tablet-with-charging-speaker-dock-11-android-tablet-128gb-wi-fi-hazel/6543740?page=3&pageSize=20&sku=6543740&sort=BEST_REVIEW&variant=A
