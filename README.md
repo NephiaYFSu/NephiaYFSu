@@ -44,6 +44,8 @@ Contributed to a quantitative study (N = 952) on childhood adversity, awe, anima
 
 ## Portfolio case studies
 
+- [Google Pixel Tablet — public-source market, review and competitor analysis (Python + datasets)](portfolio/pixel-tablet/README.md)
+
 - [Multisensory priming and consumer choice](portfolio/multisensory-priming.md)
 - [Public engagement and behavioral conversion](portfolio/public-engagement.md)
 - [Naturalistic behavioral observation and data quality](portfolio/behavioral-observation.md)
