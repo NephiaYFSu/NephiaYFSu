@@ -87,3 +87,7 @@ Mandarin Chinese and English (native-level); Dutch and Norwegian (conversational
 ---
 
 *This portfolio summarizes academic and professional experience. Confidential research data, unpublished manuscripts and partner materials are not shared publicly.*
+
+## Social media analytics
+
+- [RedNote content engagement and observed creator repeat publication — SQL & Python](portfolio/rednote-growth/README.md)
