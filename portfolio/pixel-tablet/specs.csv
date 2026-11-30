@@ -1,0 +1,8 @@
+model,brand,release_year,display_inches,max_refresh_hz,source_url
+Pixel Tablet,Google,2023,10.95,60,https://www.androidauthority.com/google-pixel-tablet-review-3343067/
+iPad A16,Apple,2025,10.86,60,https://www.gsmarena.com/ipad_11_inch_a16_2025-review-2848p3.php
+Galaxy Tab S10 FE,Samsung,2025,10.9,90,https://www.samsung.com/nl/support/mobile-devices/what-are-the-features-of-the-galaxy-tab-s10-fe-plus-and-s10-fe/
+MatePad 11.5 2025,Huawei,2025,11.5,120,https://consumer.huawei.com/nl/tablets/matepad-11-5-2025/specs/
+Pad 7,Xiaomi,2025,11.2,144,https://www.mi.com/nl/product/xiaomi-pad-7/specs/
+Idea Tab Pro,Lenovo,2025,12.7,144,https://psref.lenovo.com/Product/Idea_Tab_Pro
+Idea Tab Pro Gen 2,Lenovo,2026,13,144,https://psref.lenovo.com/Product/Lenovo%20Tablets/Idea_Tab_Pro_Gen_2
