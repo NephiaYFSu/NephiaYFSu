@@ -78,3 +78,7 @@ Data are manually transcribed published rounded percentages; not respondent-leve
 - [JRC behavioral insights](https://policy-lab.ec.europa.eu/stories/beyond-warnings-crucial-role-behavioural-insights-disaster-preparedness-2025-07-10_en)
 
 [Back to profile](../../README.md)
+
+## Follow-up intervention research
+
+[AI-generated microdrama: literature, experimental design and Monte Carlo power simulation](short-drama/README.md)
