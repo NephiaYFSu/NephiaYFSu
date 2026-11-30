@@ -1,0 +1,72 @@
+# Yifei (Nephia) Su | 苏奕菲
+
+**Behavioral Science · User Research · Data Insights · Growth Strategy**
+
+I study how people think, make decisions, and translate intentions into action. My work combines behavioral experiments, survey analysis, qualitative research, and hands-on community operations to turn human insights into practical decisions.
+
+## Education
+
+- **Utrecht University** — MSc Applied Cognitive Psychology (2026–present)
+- **Duke University & Duke Kunshan University** — Dual bachelor's degrees in Psychology and Behavioral Science (2025), GPA 3.748/4.00; graduated in 3.5 years; merit scholarship and Dean's List with Distinction.
+
+## Experience at a glance
+
+| 516 | 952 | 30+ | 25+ |
+|:---:|:---:|:---:|:---:|
+| Participants in independent research pilot | Participants in collaborative quantitative study | Events personally led | Chinese provinces covered by admissions outreach |
+
+## Selected projects
+
+### Content, emotion & behavioral conversion
+**Independent undergraduate thesis | 2024–2025**
+
+Designed an online stimulus-validation pilot (N = 516) and a subsequent 2 × 2 experiment to investigate how emotional valence and arousal in animal memes influence simulated charitable donation decisions.
+
+- Built surveys and behavioral tasks in Qualtrics; used SAM and G*Power.
+- Conducted data cleaning, regression, ANOVA, reliability assessment and multiple imputation.
+- Examined implications for emotionally engaging social content and behavioral conversion.
+
+### Public engagement & behavior change — Denk Vooruit
+**External-partner academic research project | 2026**
+
+Developed a research proposal examining barriers between public awareness, preparedness intentions and actual emergency-preparedness behavior in the Netherlands. Focused on audience segmentation, motivational barriers, qualitative research design and Theory of Change.
+
+### Consumer insights — Google Pixel Tablet
+**Academic research proposal | 2026**
+
+Explored potential barriers to consumer adoption, product positioning, competing alternatives and user needs. Contributed to research-question development and consumer interview design.
+
+### Large-scale behavioral survey research
+**Research Assistant & second author | Shandong University | 2025–present**
+
+Contributed to a quantitative study (N = 952) on childhood adversity, awe, animal contact and human–animal connection using serial mediation. Presented research at the 26th National Academic Conference of Psychology in 2025.
+
+## Professional and leadership experience
+
+- **Utrecht University — Research Assistant (2026–present):** Naturalistic behavioral observation, visual attention, gaze-following annotation and data quality.
+- **Boxue Education — AP Psychology & IELTS Instructor / Teacher Trainer (2025–2026):** Curriculum development, individualized feedback and teacher training.
+- **Duke Kunshan University — Behavioral Research Assistant (2025):** Behavioral experiments with children, data collection, recoding and qualitative analysis.
+- **DKU China Admissions Office — Paid Student Worker & Student Ambassador Council President (2022–2023):** Recruitment, interviews, training, admissions livestreams, nationwide outreach, procurement and reimbursements.
+- **Medic Mindset — Co-founder & Senior Leader (2021–2025):** Led 30+ events, coordinated external partnerships, managed content and social channels, and supported team recruitment and training.
+- **DKU Animal Protection Academy — Founding Member & Team Lead (2024–2025):** Community engagement, volunteer coordination, content operations and brand sponsorship collaboration.
+
+## Methods & tools
+
+**Research:** Survey design · Experimental design · Behavioral coding · Interviews · Conversation analysis · Literature synthesis · Mediation analysis
+
+**Data:** SPSS · R/RStudio · Python (pandas) · SQL · Excel · Qualtrics · G*Power
+
+**Operations:** Audience insights · Content planning · Community engagement · Stakeholder coordination · Recruitment and training
+
+## Research & publications
+
+- Co-author of a published multicenter external validation study of deep-learning glaucoma detection, *Eye* (2023).
+- Collaborative research on clinical communication, parental control and child autonomy, and EEG microstates in depression.
+
+## Languages
+
+Mandarin Chinese and English (native-level); Dutch and Norwegian (conversational).
+
+---
+
+*This portfolio summarizes academic and professional experience. Confidential research data, unpublished manuscripts and partner materials are not shared publicly.*
