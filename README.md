@@ -41,6 +41,17 @@ Explored potential barriers to consumer adoption, product positioning, competing
 
 Contributed to a quantitative study (N = 952) on childhood adversity, awe, animal contact and human–animal connection using serial mediation. Presented research at the 26th National Academic Conference of Psychology in 2025.
 
+
+## Portfolio case studies
+
+- [Multisensory priming and consumer choice](portfolio/multisensory-priming.md)
+- [Public engagement and behavioral conversion](portfolio/public-engagement.md)
+- [Naturalistic behavioral observation and data quality](portfolio/behavioral-observation.md)
+- [Gamified shared decision-making](portfolio/gamified-decision-making.md)
+- [Cancer support services: evidence synthesis](portfolio/cancer-support-evidence.md)
+- [AI diagnostic performance evaluation](portfolio/ai-diagnostic-evaluation.md)
+- [Critical research evaluation and experiment redesign](portfolio/research-critique.md)
+
 ## Professional and leadership experience
 
 - **Utrecht University — Research Assistant (2026–present):** Naturalistic behavioral observation, visual attention, gaze-following annotation and data quality.
