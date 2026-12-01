@@ -1,0 +1,13 @@
+# Participant records and original analysis files must remain private
+private_data/
+*.sav
+*.spv
+*.zsav
+*.por
+*.xlsx
+*.csv
+!public_summary.csv
+results/
+__pycache__/
+.ipynb_checkpoints/
+.env
