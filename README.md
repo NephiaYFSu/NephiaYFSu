@@ -31,10 +31,10 @@ Designed a cat-meme stimulus-validation pilot (N = 516) and a five-condition exp
 
 Developed a research proposal examining barriers between public awareness, preparedness intentions and actual emergency-preparedness behavior in the Netherlands. Focused on audience segmentation, motivational barriers, qualitative research design and Theory of Change.
 
-### Consumer insights — Google Pixel Tablet
-**Academic research proposal | 2026**
+### [Consumer insights × human factors — Google Pixel Tablet](portfolio/pixel-tablet/README.md)
+**Independent public-source analysis + proposed UX studies | 2026**
 
-Explored potential barriers to consumer adoption, product positioning, competing alternatives and user needs. Contributed to research-question development and consumer interview design.
+Investigated possible barriers to adoption of a tablet-and-home-dock concept using public review evidence, retailer rating distributions and competitor comparisons. Extended the findings into a theory-grounded UX protocol using **Hick–Hyman Law, Fitts' Law, psychophysical JND, cognitive load, mental models and perceived value**. Includes reproducible Python tools. **No proprietary Google research or completed human-factors experiment is claimed.**
 
 ### Large-scale behavioral survey research
 **Research Assistant & second author | Shandong University | 2025–present**
