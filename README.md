@@ -17,14 +17,14 @@ I study how people think, make decisions, and translate intentions into action. 
 
 ## Selected projects
 
-### Content, emotion & behavioral conversion
+### [Cat memes, emotion & charitable giving](portfolio/cat-meme-charitable-giving/README.md)
 **Independent undergraduate thesis | 2024–2025**
 
-Designed an online stimulus-validation pilot (N = 516) and a subsequent 2 × 2 experiment to investigate how emotional valence and arousal in animal memes influence simulated charitable donation decisions.
+Designed a cat-meme stimulus-validation pilot (N = 516) and a five-condition experiment (N = 592; 2 × 2 valence × format plus neutral control) to investigate how presentation influences incentive-framed charitable allocation decisions.
 
-- Built surveys and behavioral tasks in Qualtrics; used SAM and G*Power.
-- Conducted data cleaning, regression, ANOVA, reliability assessment and multiple imputation.
-- Examined implications for emotionally engaging social content and behavioral conversion.
+- Reproducible main-study Python analysis: five-group ANOVA, Bonferroni comparisons, unequal-variance sensitivity tests and an exploratory valence × format interaction.
+- Positive memes produced the largest mean simulated allocation (¥4.198 vs. ¥3.232 for neutral control; approximately 30% higher in this specific task).
+- [View research write-up and code](portfolio/cat-meme-charitable-giving/README.md). Original participant-level data remain private.
 
 ### Public engagement & behavior change — Denk Vooruit
 **External-partner academic research project | 2026**
@@ -43,6 +43,8 @@ Contributed to a quantitative study (N = 952) on childhood adversity, awe, anima
 
 
 ## Portfolio case studies
+
+- [Cat memes and charitable giving — reproducible five-condition SPSS analysis (Python; privacy-safe)](portfolio/cat-meme-charitable-giving/README.md)
 
 - [Cruelty-free labels — cross-country consumer choice and statistical reanalysis](portfolio/cruelty-free/README.md)
 
