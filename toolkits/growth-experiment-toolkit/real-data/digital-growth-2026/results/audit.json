@@ -1,0 +1,21 @@
+{
+  "findex_rows": 8577,
+  "findex_columns": 438,
+  "questionnaires": 25403,
+  "sample_users": 21938,
+  "responding_users": 21729,
+  "authors": 2184047,
+  "rated_authors": 18562,
+  "streams": 23898,
+  "matched_rows": 25403,
+  "polar_rows": 21912,
+  "train_rows": 16416,
+  "test_rows": 5496,
+  "test_users": 4734,
+  "test_positive_rate": 0.8817321688500728,
+  "roc_auc": 0.5647163402012763,
+  "average_precision": 0.9038855514408346,
+  "brier": 0.10395564258869675,
+  "baseline_brier": 0.10449521104104059,
+  "user_equal_weight_positive_share_all": 0.754257476841351
+}
