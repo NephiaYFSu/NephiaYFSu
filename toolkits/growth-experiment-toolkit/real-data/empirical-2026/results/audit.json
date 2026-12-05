@@ -1,0 +1,22 @@
+{
+  "rednote": {
+    "raw_notes": 10427,
+    "complete_notes": 10423,
+    "notes_2026": 8107,
+    "authors_2026": 7096,
+    "missing_location_2026": 817,
+    "video_2026": 1162,
+    "first_date": "2026-01-01",
+    "last_date": "2026-09-03"
+  },
+  "census": {
+    "first_quarter": "2018Q1",
+    "last_quarter": "2026Q3",
+    "sector_quarter_rows": 210
+  },
+  "sha256": {
+    "rednote_notes(3).csv": "b11f56342279d6eed5efc905343f92ac018b1cf7772698e938659b3050414342",
+    "supptsnotadjustedsales.xlsx": "504e2b050161cafa77f8f6553908d19b9ee23d61f3adfa49d21593fc58e24a94",
+    "26q3table1.xlsx": "811b6695dd94369a9f556ff8a6aa7328b7168c90697cbda93c166f37a2f3a3d2"
+  }
+}
