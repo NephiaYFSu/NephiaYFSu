@@ -1,0 +1,4 @@
+experiment,start,end,control_n,treatment_n,control_pct,treatment_pct,reported_relative_lift_pct,total_enrolled,metric
+temporary_account_post_edit,2026-07-20,2026-07-29,2830,2841,1.94,3.66,87,5671,permanent_account_creation
+mobile_header,2026-03-31,2026-06-28,,,,,25,7922773,permanent_account_creation
+revise_tone,2026-03-31,2026-05-14,158954,158856,,,38.7,317810,task_completion_among_starters
