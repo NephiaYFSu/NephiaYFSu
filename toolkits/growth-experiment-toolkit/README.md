@@ -144,3 +144,8 @@ Original implementation using public statistical-library APIs; no third-party re
 - [scikit-learn ROC AUC documentation](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html)
 
 [Back to portfolio](../../README.md)
+
+
+## Executed empirical analysis: 2026 China content growth & US retail
+
+[Actual-data analysis and reproducible code](real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a separate historical Online Retail II benchmark (1,067,371 transaction lines scanned). Aggregate outputs only; no real user identifiers or fabricated conversions.
