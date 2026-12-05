@@ -15,6 +15,16 @@ I study how people think, make decisions, and translate intentions into action. 
 |:---:|:---:|:---:|:---:|
 | Participants in independent research pilot | Participants in collaborative quantitative study | Events personally led | Chinese provinces covered by admissions outreach |
 
+## Reusable analytics & experimentation toolkit
+
+### [Global User Analytics & Behavioral Experimentation Toolkit](toolkits/growth-experiment-toolkit/README.md)
+**Independent AI-assisted Python toolkit | 2026**
+
+- Cross-country conversion funnels, absolute and relative A/B lift, confidence intervals, Holm-adjusted market comparisons, sample-ratio mismatch checks and common-market weighting.
+- Reproducible simulation of 10,000 users across five synthetic markets; sample-size planning and configurable experiment assumptions.
+- Signal detection theory: 6,400 synthetic trials, participant-level sensitivity (d′), response criterion, ROC/AUC and bootstrap uncertainty.
+- 11 passing local unit tests, documented data contracts and reusable functions. No simulated outcomes are presented as actual market data.
+
 ## Selected projects
 
 ### [Cat memes, emotion & charitable giving](portfolio/cat-meme-charitable-giving/README.md)
