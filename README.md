@@ -24,6 +24,7 @@ I study how people think, make decisions, and translate intentions into action. 
 - Reproducible simulation of 10,000 users across five synthetic markets; sample-size planning and configurable experiment assumptions.
 - Signal detection theory: 6,400 synthetic trials, participant-level sensitivity (d′), response criterion, ROC/AUC and bootstrap uncertainty.
 - 11 passing local unit tests, documented data contracts and reusable functions. No simulated outcomes are presented as actual market data.
+- [Recent empirical growth benchmarks (2025–2026)](toolkits/growth-experiment-toolkit/real-data/recent-2026/README.md): Wikimedia product experiments (registration and task completion), Eurostat international e-commerce adoption, and reproducible aggregate-level analysis.
 - [Public-data validation](toolkits/growth-experiment-toolkit/real-data/README.md): Hillstrom 64,000-customer randomized campaign (published count reanalysis) and GA4 international cart behavior (2,745 published cart sessions); reusable Python ingestion and BigQuery SQL.
 
 ## Selected projects
