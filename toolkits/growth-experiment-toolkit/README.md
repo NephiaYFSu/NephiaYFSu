@@ -4,6 +4,15 @@
 
 An independent, AI-assisted portfolio toolkit for translating user behavior into measurable product decisions across international markets. Designed to be reused with real, authorized user-level data, not tied to any one platform. All demonstration market parameters, users and psychophysical trials are synthetic; no national or company performance is inferred.
 
+## Real public-data case studies
+
+[**Public-data validation and international cart analysis**](real-data/README.md)
+
+- Hillstrom randomized field experiment: 64,000 customers, three treatment arms; independently recalculated purchase lift, Newcombe confidence intervals, Holm-adjusted Fisher tests and SRM from attributed published counts.
+- Google Merchandise Store GA4: 2,745 cart sessions across three countries, using published January 2021 aggregate rates; descriptive checkout gaps only.
+- Original-customer CSV importer, source documentation, reusable BigQuery SQL for country/device conversion metrics, and aggregate analysis tests.
+- Raw customer CSV and BigQuery events have **not** been downloaded or queried in the current environment. No simulated row is presented as observed data.
+
 ## What it does
 
 | Module | Methods | Decision question |
