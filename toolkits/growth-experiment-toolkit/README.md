@@ -4,6 +4,10 @@
 
 An independent, AI-assisted portfolio toolkit for translating user behavior into measurable product decisions across international markets. Designed to be reused with real, authorized user-level data, not tied to any one platform. All demonstration market parameters, users and psychophysical trials are synthetic; no national or company performance is inferred.
 
+## Recent empirical benchmarks (2025–2026)
+
+[**Contemporary product growth and market adoption**](real-data/recent-2026/README.md): 2026 Wikimedia registration experiments and 2025 Eurostat online-shopping adoption. Includes attributed aggregate CSVs and reproducible independent analysis of a 5,671-subject registration experiment, with inferred event counts explicitly marked. Historical benchmarks remain separate.
+
 ## Real public-data case studies
 
 [**Public-data validation and international cart analysis**](real-data/README.md)
