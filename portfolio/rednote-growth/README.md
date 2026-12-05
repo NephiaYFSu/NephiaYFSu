@@ -18,3 +18,8 @@ Test useful product comparison guides vs entertainment content, holding product,
 Obtain the original CSV from https://huggingface.co/datasets/FreshCrawl/rednote-xiaohongshu-notes subject to its terms. Run pip install pandas matplotlib, then python analyze.py PATH_TO_CSV. Only aggregate outputs are shared; no raw posts, URLs or author identifiers are redistributed.
 
 [Back to profile](../../README.md)
+
+
+## Executed empirical analysis: 2026 China content growth & US retail
+
+[Actual-data analysis and reproducible code](../../toolkits/growth-experiment-toolkit/real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a separate historical Online Retail II benchmark (1,067,371 transaction lines scanned). Aggregate outputs only; no real user identifiers or fabricated conversions.
