@@ -110,3 +110,8 @@ Mandarin Chinese and English (native-level); Dutch and Norwegian (conversational
 ## Executed empirical analysis: 2026 China content growth & US retail
 
 [Actual-data analysis and reproducible code](toolkits/growth-experiment-toolkit/real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a separate historical Online Retail II benchmark (1,067,371 transaction lines scanned). Aggregate outputs only; no real user identifiers or fabricated conversions.
+
+
+## China live-stream feedback & global digital inclusion
+
+[Executed 2026 empirical analysis](toolkits/growth-experiment-toolkit/real-data/digital-growth-2026/README.md): 25,403 KuaiLive-M3 questionnaire records matched to author profiles, user-disjoint logistic-regression evaluation (ROC-AUC 0.565), 12-market Global Findex 2024 comparison, China demographic adoption gaps, and CNNIC 2025 market context. Reproducible Python and aggregate CSVs; no raw identifiers or unobserved conversion claims.
