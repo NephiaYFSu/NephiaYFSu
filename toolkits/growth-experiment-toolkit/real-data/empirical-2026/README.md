@@ -56,6 +56,22 @@ python analyze_uploads.py --input private_data --rednote rednote_notes.csv --out
 ```
 Required Census inputs: supptsnotadjustedsales.xlsx and 26q3table1.xlsx. The script was run locally with the supplied RedNote filename rednote_notes(3).csv; SHA256 digests are recorded in the aggregate audit. The Census parser uses the Q3 2026 workbook layout, and should be checked when a new release changes it. Outputs include category and format summaries, coarse IP-location summaries, model estimates, the sector-quarter panel and audit metadata. No individual records are published.
 
+## Historical validation: Online Retail II (2009–2011)
+
+Source: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), supplied workbook, both sheets. Full scan completed: 1,067,371 transaction lines; 805,549 positive-priced, positive-quantity purchase lines with customer identifiers included. 22,951 cancellation/nonpositive-quantity lines, 2,750 nonpositive-price lines after the quantity filter and 236,121 remaining lines missing required fields excluded. 243,007 rows lack customer ID before sequential filters; this audit count overlaps the exclusion counts. 41 country labels in the included data; output restricted to groups with at least 10 identified customers.
+
+| Country | Customers | Repeat customers | Observed repeat share |
+|---|---:|---:|---:|
+| UK | 5350 | 3876 | 72.45% |
+| Germany | 107 | 84 | 78.50% |
+| France | 95 | 67 | 70.53% |
+| Netherlands | 22 | 16 | 72.73% |
+| Australia | 15 | 10 | 66.67% |
+
+A repeat customer has more than one distinct positive invoice in the same recorded country over the entire observation window. This is not a fixed-window retention rate, national market statistic, or purchase conversion rate. A customer appearing in multiple countries can be counted in multiple groups; small international samples, different acquisition dates, missing IDs and wholesale orders limit comparisons. Gross positive invoice-line value excludes returns, and is not net revenue. The dataset is a historical UK-based retailer, not contemporary global retail. No raw identifiers are committed.
+
+To reproduce, extract the original ZIP and run `python retail.py private_data/online_retail_II.xlsx outputs_retail`. The two-sheet streaming analysis was actually executed on the supplied workbook.
+
 ## Next empirical data requirements
 
 Current RedNote data contain no exposure denominator or verified purchase outcomes, and no experimental assignment. For actual conversion, obtain event-level impression/click/purchase logs with a stable unit of analysis. For a common China/Europe/North America/Australia comparison, acquire the same Global Findex 2025 microdata questionnaire and weights; neither US retail aggregates nor RedNote posts alone support a cross-country consumer comparison. Historical Online Retail II (2009–2011) is only a method benchmark.
