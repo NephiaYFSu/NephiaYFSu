@@ -1,0 +1,10 @@
+metric,value,unit,denominator,pdf_page,period,source
+internet_users,1125490000,people,population count,18,2025-12,CNNIC 57th report
+internet_penetration,80.1,percent,total population,18,2025-12,CNNIC 57th report
+online_shopping,83.2,percent,internet users,8,2025-12,CNNIC 57th report
+short_video,95.4,percent,internet users,8,2025-12,CNNIC 57th report
+social_network,98.9,percent,internet users,8,2025-12,CNNIC 57th report
+gen_ai,42.8,percent,total population,8,2025-12,CNNIC 57th report
+urban_internet,85.1,percent,urban population,21,2025-12,CNNIC 57th report
+rural_internet,69.5,percent,rural population,21,2025-12,CNNIC 57th report
+weekly_internet_hours,32.5,hours,internet users,26,2025-12,CNNIC 57th report
