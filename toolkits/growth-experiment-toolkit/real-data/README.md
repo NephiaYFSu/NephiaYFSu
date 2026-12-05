@@ -2,6 +2,10 @@
 
 Two empirical cases complement the synthetic toolkit. The committed data consist of attributed published aggregate observations, **not** regenerated customer rows. The raw download and BigQuery path are provided but were not executed here due to restricted network access and absent BigQuery credentials.
 
+## Recent data: 2025–2026
+
+[Recent empirical benchmarks](recent-2026/README.md) is the preferred entry point for contemporary market adoption and product-growth experiments. The historical examples below remain reproducibility benchmarks rather than estimates of current consumer behavior.
+
 ## 1. Hillstrom: randomized email campaign (2008)
 
 [Original challenge and customer data](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html). A retailer randomized 64,000 past customers approximately equally to no email, men's merchandise email, or women's merchandise email; outcomes were tracked for two weeks. Geography is ZIP classification, not country. Public availability is not a blanket open-source license: no customer-level records are redistributed.
