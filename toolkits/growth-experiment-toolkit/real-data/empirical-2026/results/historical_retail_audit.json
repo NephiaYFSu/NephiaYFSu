@@ -1,0 +1,9 @@
+{
+  "raw_lines": 1067371,
+  "included_lines": 805549,
+  "cancel_or_nonpositive_quantity": 22951,
+  "missing_customer_id": 243007,
+  "missing_required_after_filters": 236121,
+  "nonpositive_price_after_quantity_filter": 2750,
+  "countries": 41
+}
