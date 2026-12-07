@@ -18,6 +18,6 @@ An independent research case study examining how emotional persuasion, comparati
 - Identified anxiety framing as the most consistent exploratory association; comparative marketing and AI effects remain inconclusive after accounting for relevant limitations.
 
 ## Portfolio disclosure
-**Results only.** This public case study contains aggregate, anonymized findings and high-level descriptions of the research methods. The underlying dataset, item-level evidence, source code and full analytical outputs are private and are not offered for download or reuse.
+The portfolio presents aggregate findings and research methods. The underlying data, item-level evidence and analytical implementation are retained in private research storage.
 
-This observational project does not estimate causal sales lifts or ad-attributed purchase conversion. See the language-specific case studies for limitations.
+The study focuses on observational associations between content features, engagement and displayed cumulative listing sales. See the language-specific case studies for details.

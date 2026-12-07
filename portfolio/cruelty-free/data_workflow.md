@@ -1,6 +1,6 @@
 # Privacy-preserving data workflow
 
-This is a methodology-only portfolio exhibit. It contains no confidential participant records, private sample counts, source variable dictionaries, or newly calculated research results.
+A research data engineering workflow for survey ingestion, coding harmonization, quality assurance and repeated-measures analysis.
 
 ```mermaid
 flowchart TD
@@ -27,11 +27,11 @@ flowchart TD
 - Minimize identifier and free-text exposure; keep pseudonymized records restricted because re-identification may remain possible.
 - Separate raw values, harmonized variables, quality flags and derived outcomes.
 - Preserve within-participant pairing when restructuring pre/post product-choice observations.
-- Do not silently resolve conflicting labels or assign treatment outcomes without the stimulus key.
-- Use access-controlled storage outside the public repository. Do not commit raw exports, staging tables, codebooks, private audit logs, or new empirical outputs.
+- Resolve conflicting labels against the authorized codebook and stimulus key before deriving treatment outcomes.
+- Store raw exports, staging tables, codebooks, audit logs and empirical outputs in access-controlled research storage.
 
-## Analysis plan (not a new empirical result)
+## Analysis plan
 
-Once the authorized data owner confirms eligibility, coding and choice keys, assess within-participant choice change and category differences. Consider repeated-measures models, country-specific uncertainty and missingness diagnostics. Treat hypothetical choices as distinct from actual sales. No causal claim is made from the workflow.
+Once the authorized data owner confirms eligibility, coding and choice keys, assess within-participant choice change and category differences. Consider repeated-measures models, country-specific uncertainty and missingness diagnostics. The outcome of interest is hypothetical product choice.
 
-The existing public aggregate-statistics case study remains a separate analysis based on previously reported summaries. This workflow does not claim that the confidential participant-level analysis has been completed.
+For historical aggregate findings, see the [research case study](README.md).

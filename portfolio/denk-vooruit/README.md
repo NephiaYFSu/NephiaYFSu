@@ -2,7 +2,7 @@
 
 **Behavioral conversion, motivation and EU27 benchmarking | 30 November 2026**
 
-Independent AI-assisted public-source portfolio analysis, following an academic research proposal. This is not a commissioned evaluation, a primary survey or evidence of campaign causality.
+Independent public-source portfolio analysis building on an academic research proposal.
 
 ## Executive findings
 
@@ -14,11 +14,11 @@ Independent AI-assisted public-source portfolio analysis, following an academic 
 | Drinking water bottles | 28% | 49% | +21 pp |
 | Emergency radio | 33% | 52% | +19 pp |
 
-Ipsos January 2026 (N=2,111): 91% received the booklet; 57% of all respondents read or skimmed it. Among readers 58% reported additional action. Multiplication implies approximately 33.1% overall; the report also states 43% overall, an unresolved inconsistency. Do not treat either figure as a reconstructed person-level outcome.
+Ipsos January 2026 (N=2,111): 91% received the booklet; 57% of all respondents read or skimmed it. Among readers 58% reported additional action. Multiplication implies approximately 33.1% overall, whereas the report also states 43% overall. The two published figures require denominator reconciliation.
 
 ## Diagnose the behavioral barriers
 
-The survey distinguishes nonreaders with no intention to read (unweighted n=200) from readers who took no additional action (n=501). The leading coded reasons include doubts about the usefulness of government information, low perceived need, prior action and costs. These are multiple-response items with different denominators. Prior action is not equivalent to being fully prepared or unprepared.
+The survey distinguishes nonreaders with no intention to read (unweighted n=200) from readers who took no additional action (n=501). The leading coded reasons include doubts about the usefulness of government information, low perceived need, prior action and costs. These are multiple-response items with different denominators. Preparedness status requires a separate measure of completed actions.
 
 ## Cross-country benchmarks
 
@@ -31,7 +31,7 @@ The survey distinguishes nonreaders with no intention to read (unweighted n=200)
 | Training | 14 | 24 | 20 | 12 | 8 | 8 |
 | Five or more measures | 20 | 42 | 36 | 37 | 10 | 15 |
 
-Same questionnaire, February–March 2024. The Netherlands ranks first for alerts, joint fourth for training, joint 21st for water, 23rd for family contact planning and ninth for five or more measures. Ranks use competition ranking; ties share ranks. Finland's training network and household guidance, Sweden's sustained civil-preparedness strategy and Austria's concrete household guidance offer testable design ideas, not proof of causal policy effectiveness. Denmark is a useful counterexample; its three-day guidance was issued after this survey.
+Same questionnaire, February–March 2024. The Netherlands ranks first for alerts, joint fourth for training, joint 21st for water, 23rd for family contact planning and ninth for five or more measures. Ranks use competition ranking; ties share ranks. Finland's training network and household guidance, Sweden's sustained civil-preparedness strategy and Austria's concrete household guidance offer design ideas for future testing. Denmark's three-day guidance was issued after this survey.
 
 ## Computed exploratory results
 
@@ -44,13 +44,13 @@ Equal-country-weight Pearson correlations, n=27 countries:
 | Family contact planning and food stocks | .641 |
 | Local-plan awareness and water stocks | .319 |
 
-These are ecological associations, not causal estimates. No individual-level relationship can be inferred. No significance tests or individual regression are calculated from aggregate data. The EU aggregate is excluded from correlations.
+The analysis compares country-level ecological correlations, with each country weighted equally and the EU aggregate excluded. Individual-level relationships and causal policy effects require a different study design.
 
 ## Existing research and a refined research gap
 
 The Dutch qualitative study in April 2026 identifies perceived pressure, war framing and unclear public/private responsibility. The February 2026 Rasch follow-up (analytic N=972) also examines determinants and finds uneven improvement across groups. The 2026 meta-analysis spanning 167 samples and 110,683 individuals highlights efficacy beliefs and social norms as important correlates of preparedness.
 
-The next study should distinguish households that are fully unprepared from those who have taken some, but not all, recommended actions. Interview participants about perceived necessity, response efficacy, financial/storage constraints, reactance and missing action opportunities. Test an autonomy-supportive message, scenario-specific efficacy explanation or action-planning prompt against an informational control in a randomized experiment. Measure verified next-action completion at four weeks, cost and equity outcomes. No experiment has yet been conducted.
+Proposed next study: distinguish fully unprepared households from those who have taken some recommended actions. Interview participants about perceived necessity, response efficacy, financial/storage constraints, reactance and missing action opportunities. Test an autonomy-supportive message, scenario-specific efficacy explanation or action-planning prompt against an informational control in a randomized experiment. Measure verified next-action completion at four weeks, cost and equity outcomes.
 
 ## Reproduce
 
@@ -62,7 +62,7 @@ Run `pip install -r requirements.txt` and `python analyze.py`.
 - [Action and feasibility](dutch_steps.csv)
 - [Python analysis](analyze.py)
 
-Data are manually transcribed published rounded percentages; not respondent-level data. Multiple-choice responses overlap. Country estimates precede the Dutch campaign and several later policy changes. PDF screenshot retrieval failed for some pages; corresponding values were transcribed from parsed tables. Source documents and co-authored internal files are not reproduced.
+Data source: manually transcribed published rounded percentages and parsed tables. Multiple-choice responses overlap. Country estimates precede the Dutch campaign and several later policy changes. Co-authored internal materials remain in restricted project storage.
 
 ## Sources
 

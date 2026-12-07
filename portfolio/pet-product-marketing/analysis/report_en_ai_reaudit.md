@@ -18,7 +18,7 @@ How do pet-care brands communicate product necessity, and how are different mess
 | Platforms | 2 |
 | Main outcomes | Likes, saves, comments, displayed cumulative product sales |
 
-Records were assembled from self-collected posts, screen recordings, product-page observations and discovery materials. Candidate records are not necessarily unique products or complete advertisements. Views and attributed purchase counts were unavailable; the analysis does not report conversion rates.
+Records were assembled from self-collected posts, screen recordings, product-page observations and discovery materials. Candidate records represent captured content and associated evidence; repeated listings and partial advertisements are identified separately. Outcomes are engagement counts and displayed cumulative listing sales.
 
 ## 03 — Analytical approach
 
@@ -27,7 +27,7 @@ Records were assembled from self-collected posts, screen recordings, product-pag
 - Exploratory statistics: rank-based permutation tests, Spearman correlation and Holm correction.
 - Covariate-adjusted log-transformed regression with heteroskedasticity-robust standard errors; interaction and cross-platform sensitivity analyses.
 
-Primary analyses were performed within a single platform to reduce heterogeneity. Known repeated listings were grouped for sales comparisons. AI-positive records were compared with records lacking positive AI evidence, not a verified human-created control group.
+Primary analyses were performed within a single platform to reduce heterogeneity. Known repeated listings were grouped for sales comparisons. AI status groups reflect positive AI evidence versus absence of recorded positive evidence.
 
 ## 04 — Selected findings
 
@@ -36,11 +36,11 @@ Primary analyses were performed within a single platform to reduce heterogeneity
 | Anxiety framing | The most consistent signal: stronger fear appeals were associated with higher displayed cumulative sales. The association persisted in exploratory adjusted models. |
 | Comparative marketing | Comparative posts showed roughly 2–4× higher median engagement across likes, saves and comments. The differences did not survive multiple-testing correction, and adjusted models were inconclusive. |
 | Originality-related messaging | Posts concerning originality disputes showed elevated descriptive engagement; small subgroups and confounding limit interpretation. |
-| Generative AI | A positive association with cumulative sales appeared in pooled-platform sensitivity analysis, but not in the primary single-platform comparison. No independent AI effect was established. |
-| Animal representation | Simple pet presence did not show a stable independent association. |
-| Engagement and sales | Earlier exploratory analysis suggested a modest positive rank association. Engagement is not interchangeable with purchase behavior. |
+| Generative AI | A positive association with cumulative sales appeared in pooled-platform sensitivity analysis; the primary single-platform comparison was inconclusive. |
+| Animal representation | Simple pet presence showed inconsistent independent associations. |
+| Engagement and sales | Earlier exploratory analysis suggested a modest positive rank association between engagement and displayed cumulative sales. |
 
-The ratios are rounded group-level summaries, not causal lifts or individual product statistics.
+Ratios are rounded group-level descriptive statistics.
 
 ## 05 — Implications for consumer research
 
@@ -48,8 +48,8 @@ Separate attention, information retention and active discussion rather than trea
 
 ## 06 — Limitations and next steps
 
-The convenience sample, incomplete exposure data, product age, seller clustering, platform effects and uncertain AI provenance limit inference. Displayed cumulative listing sales cannot be attributed to individual advertisements. Future work should prioritize independent coding reliability, verified AI comparison groups, within-brand designs, audience responses and exposure-normalized outcomes.
+The convenience sample, incomplete exposure data, product age, seller clustering, platform effects and uncertain AI provenance limit inference. Sales measurements are cumulative listing-level counts. Future work should prioritize independent coding reliability, verified AI comparison groups, within-brand designs, audience responses and exposure-normalized outcomes.
 
 ## Data and intellectual property
 
-This is a deliberately restricted portfolio presentation of an independently collected dataset. Only aggregate findings and a high-level methodological description are released. Brand names, accounts, product identifiers, source URLs, individual records, exact item-level metrics, original media, detailed outputs and source code are withheld. The underlying data and analytical implementation are not distributed or licensed for public reuse. No public dataset or code download is provided.
+This portfolio presents aggregate findings and research methods. The independently collected data, source media and analytical implementation are retained in private research storage.

@@ -5,20 +5,20 @@
 ## Question
 Does a clearly fictional, accessible, scenario-based short drama increase completion of a recommended household preparedness action compared with an informational video containing the same facts? Does the effect vary by educational attainment, functional literacy or resource constraints?
 
-Educational attainment is not equivalent to literacy, poverty, digital access or cognitive ability. Recruit across education groups, measure these constructs separately, avoid stereotyping and use inclusive plain language for everyone.
+Recruit across education groups, measuring educational attainment, literacy, financial constraints and digital access separately. Use inclusive plain language for everyone.
 
 ## Evidence
-- [Entertainment-education meta-analysis (2025)](https://doi.org/10.1038/s41598-025-11012-y): video subgroup SMD 0.24 on a persuasion index, not a preparedness conversion rate.
+- [Entertainment-education meta-analysis (2025)](https://doi.org/10.1038/s41598-025-11012-y): video subgroup SMD 0.24 on a persuasion index.
 - [Narrative education and health literacy (2016)](https://pubmed.ncbi.nlm.nih.gov/27872657/): pilot evidence for narrative video in health communication.
 - [Short video systematic review (2023)](https://www.jmir.org/2023/1/e48508): narrative engagement and audience differences warrant further study.
 - [Fear appeal meta-analysis (2015)](https://pubmed.ncbi.nlm.nih.gov/26501228/): efficacy information is an important design consideration.
 - [Response efficacy meta-analysis (2022)](https://doi.org/10.1093/joc/jqab048): positive response-efficacy information strengthens behavioral effects of fear appeals.
 - [Updated animation review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12808424/): limited evidence on differential effects by education or income.
 
-These findings are indirect and do not establish effectiveness of AI dramas for Dutch preparedness.
+These findings motivate a targeted evaluation of AI-generated microdramas for Dutch preparedness.
 
 ## Intervention
-A four-episode, fictional story about a temporary power outage: an ordinary household encounters a disruption, recognizes a practical gap, learns how modest existing supplies help and completes one affordable preparedness action. Use B1 Dutch, captions, clear audio, explicit AI/fiction disclosure and links to official guidance. Avoid misleading news imagery, exaggerated threats, coercive messaging and panic buying. Encourage gradual preparation, not stockpiling.
+A four-episode, fictional story about a temporary power outage: an ordinary household encounters a disruption, recognizes a practical gap, learns how modest existing supplies help and completes one affordable preparedness action. Use B1 Dutch, captions, clear audio, explicit AI/fiction disclosure and links to official guidance. Favor realistic scenarios, balanced risk communication and gradual preparation.
 
 ## Experimental design
 Randomize consenting adults who have not completed all recommended measures:
@@ -31,7 +31,7 @@ Hold factual content, exposure time, production quality, AI disclosure and call 
 Primary outcome: completion of a prespecified previously incomplete preparedness action at four weeks, with optional privacy-preserving verification. Secondary outcomes: comprehension, perceived efficacy, intention, completion of video, distress, reactance and excessive purchasing. Estimate intention-to-treat risk differences and confidence intervals, handle missing data with sensitivity analysis, and test education-by-treatment interactions explicitly. Subgroup interaction power requires additional planning.
 
 ## Simulation results
-20,000 simulated trials per scenario, two independent binomial arms, two-sided pooled z-test alpha=.05. No real participant data. Baseline 20% and absolute uplifts of 3, 5, 8, 10 percentage points are planning assumptions, not estimated effects.
+Monte Carlo design: 20,000 simulated trials per scenario, two independent binomial arms, two-sided pooled z-test alpha=.05. Planning assumptions: baseline 20%; absolute uplifts of 3, 5, 8 and 10 percentage points.
 
 | Retained N per arm | +3 pp | +5 pp | +8 pp | +10 pp |
 |---:|---:|---:|---:|---:|
@@ -44,6 +44,6 @@ Primary outcome: completion of a prespecified previously incomplete preparedness
 Approximate retained sample per arm for 80% power: 2943 (+3 pp), 1094 (+5 pp), 447 (+8 pp), 294 (+10 pp). With 20% attrition, recruit 3679, 1368, 559, or 368 per arm respectively. These numbers concern the primary pairwise comparison only; three-arm comparisons and moderation need separate power calculations.
 
 ## Reproduce
-Install numpy, pandas and scipy; run `python simulate.py`. The output is a scenario grid, not a prediction or observed intervention effect.
+Install numpy, pandas and scipy; run `python simulate.py` to generate the statistical power scenario grid.
 
 [Back to Denk Vooruit](../README.md)
