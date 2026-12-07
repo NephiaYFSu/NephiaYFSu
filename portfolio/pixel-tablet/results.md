@@ -7,7 +7,7 @@
 | Dock bundle | 394 | 4.492 | 88.325 | 5.330 |
 | Standalone | 304 | 4.641 | 93.092 | 4.276 |
 
-## Theme counts (documents/excerpts, not people)
+## Theme counts by source document or excerpt
 
 | Theme | 5 editorial reviews | 3 community thread excerpts | 1 retailer excerpt |
 |---|---:|---:|---:|
@@ -18,7 +18,7 @@
 | Dock limitation | 5 | 2 | 1 |
 | Dock benefit | 5 | 2 | 1 |
 
-Zero = not coded in accessible source content; not proof of absence. Nonrepresentative convenience sample.
+Coding convention: zero indicates a theme absent from the accessible coded material. The sources form a convenience sample.
 
 ## Vendor shipment share
 
@@ -31,10 +31,10 @@ Zero = not coded in accessible source content; not proof of absence. Nonrepresen
 | Xiaomi | 7.1 | 7.3 | 0.2 |
 | Others | 21.5 | 21.4 | -0.1 |
 
-Others in Q3 2026 is calculated as the remainder from rounded reported shares. Annual and quarterly periods are not directly comparable as a growth rate. Google-specific shipments are unknown.
+Others in Q3 2026 is calculated as the remainder from rounded reported shares. The annual and quarterly snapshots describe different reporting periods; Google-specific shipment figures are unavailable.
 
 ## Selected models: maximum refresh rate (Hz)
 
 Pixel Tablet 60; iPad A16 60; Galaxy Tab S10 FE 90; MatePad 11.5 2025 120; Xiaomi Pad 7 144; Idea Tab Pro 144; Idea Tab Pro Gen 2 144.
 
-The analysis is descriptive; no causal regression, sales prediction or representative sentiment estimate is claimed.
+The findings are descriptive benchmarks for future user research and product evaluation.

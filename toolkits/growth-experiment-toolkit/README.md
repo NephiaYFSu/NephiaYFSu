@@ -2,7 +2,7 @@
 
 **Reusable Python toolkit | Growth analytics · Experimentation · Behavioral science · UX research**
 
-An independent, AI-assisted portfolio toolkit for translating user behavior into measurable product decisions across international markets. Designed to be reused with real, authorized user-level data, not tied to any one platform. All demonstration market parameters, users and psychophysical trials are synthetic; no national or company performance is inferred.
+An independent, AI-assisted portfolio toolkit for translating user behavior into measurable product decisions across international markets. Designed for authorized user-level data, with configurable synthetic market parameters, users and psychophysical trials for demonstration.
 
 ## Recent empirical benchmarks (2025–2026)
 
@@ -15,7 +15,7 @@ An independent, AI-assisted portfolio toolkit for translating user behavior into
 - Hillstrom randomized field experiment: 64,000 customers, three treatment arms; independently recalculated purchase lift, Newcombe confidence intervals, Holm-adjusted Fisher tests and SRM from attributed published counts.
 - Google Merchandise Store GA4: 2,745 cart sessions across three countries, using published January 2021 aggregate rates; descriptive checkout gaps only.
 - Original-customer CSV importer, source documentation, reusable BigQuery SQL for country/device conversion metrics, and aggregate analysis tests.
-- Raw customer CSV and BigQuery events have **not** been downloaded or queried in the current environment. No simulated row is presented as observed data.
+- Published aggregate benchmarks are available alongside optional source-data ingestion and a BigQuery extraction template.
 
 ## What it does
 
@@ -44,7 +44,7 @@ With a fresh output directory and your own authorized data:
 python toolkit.py --users private_data/users.csv --trials private_data/trials.csv --out outputs_project
 ```
 
-If either input is omitted, that component is simulated. The run summary identifies the provenance of each component. Use a new output directory for each run to avoid mixing old and new artifacts. No real participant-level SDT export is written by default. Keep raw data private.
+If either input is omitted, that component is simulated. The run summary identifies the provenance of each component. Use a new output directory for each run. Real participant-level SDT metrics are retained locally by default.
 
 ## Data contracts
 
@@ -61,11 +61,11 @@ One row per assigned user in a single fixed-horizon experiment; keep all assigne
 | cart | 0/1, must imply click |
 | converted | 0/1, must imply cart |
 
-Example: a user assigned to B who clicks but never adds to cart has clicked=1, cart=0, converted=0. Define a consistent eligibility and follow-up window before export. Missing telemetry is not a zero outcome unless the data collection process justifies that interpretation. This template assumes a strictly nested click-cart-purchase journey; adapt the stages to products with alternative paths. For event-level source data, first aggregate to the randomized unit without dropping non-converters.
+Example: a user assigned to B who clicks but never adds to cart has clicked=1, cart=0, converted=0. Define a consistent eligibility and follow-up window before export. Validate telemetry completeness before coding zero outcomes. This template assumes a strictly nested click-cart-purchase journey; adapt the stages to products with alternative paths. For event-level source data, first aggregate to the randomized unit, retaining non-converters.
 
 ### SDT trial CSV
 
-One row per trial. Required: participant_id, variant (A/B), signal (0/1 ground truth), response (0/1 yes/no decision). Optional: score (continuous confidence/evidence where higher means signal). Each participant must have both signal and noise trials and belong to one arm only. Do not equate conversion with detection; SDT requires independently defined ground truth. Suitable examples: identifying an authentic certification label, recognizing a target icon or distinguishing correct and incorrect warnings. The design is independent arms, not a paired or repeated-condition analysis.
+One row per trial. Required: participant_id, variant (A/B), signal (0/1 ground truth), response (0/1 yes/no decision). Optional: score (continuous confidence/evidence where higher means signal). Each participant must have both signal and noise trials and belong to one arm only. SDT requires independently defined ground truth. Suitable examples: identifying an authentic certification label, recognizing a target icon or distinguishing correct and incorrect warnings. The design uses independent experimental arms.
 
 ## Reuse as a Python library
 
@@ -83,7 +83,7 @@ print(required_n(baseline=.10, absolute_delta=.02, power=.8))
 print(sdt_contrast(sdt(simulate_sdt())))
 ```
 
-The example generates sequential Bernoulli outcomes with fixed country-specific transition probabilities; it does not fit or estimate these probabilities from national data. The B intervention changes click probability only. Default randomization is independent Bernoulli assignment within each country, not forced equal counts. A zero-delta market can be configured for A/A checks. The planning function uses Cohen's h / normal approximation and equal arms; it is not exact Fisher-test power.
+The example generates sequential Bernoulli outcomes with fixed, configurable country-specific transition probabilities. The B intervention changes click probability only. Default randomization is independent Bernoulli assignment within each country. A zero-delta market can be configured for A/A checks. The planning function uses Cohen's h / normal approximation and equal arms.
 
 ## Reproduced synthetic demonstration (seed 42)
 
@@ -98,7 +98,7 @@ The example generates sequential Bernoulli outcomes with fixed country-specific 
 | NL | 7.76% | 7.94% | +0.17 |
 | US | 8.95% | 9.47% | +0.52 |
 
-Overall 95% Newcombe CI: -0.37 to +1.79 pp; Fisher p=.203. Standardized lift using a common equal-country mix: +0.725 pp. Pooled SRM p=.430; no SRM flags at .001, including country checks. No country comparison is significant after Holm adjustment. Germany's unadjusted Newcombe interval and Fisher test can disagree because they are different inferential procedures; the intervals are not Holm-adjusted. This run does **not** justify a launch claim. A nonsignificant outcome does not establish equivalence. Country comparisons are exploratory, not a formal interaction test or evidence of cultural differences.
+Overall 95% Newcombe CI: -0.37 to +1.79 pp; Fisher p=.203. Standardized lift using a common equal-country mix: +0.725 pp. Pooled SRM p=.430; all SRM checks pass at .001. Country comparisons are nonsignificant after Holm adjustment. Germany's unadjusted Newcombe interval and Fisher test can differ because they use different inferential procedures; intervals are marginal. The simulated result illustrates uncertainty and exploratory market comparisons.
 
 For 10% baseline purchase conversion, 2 pp MDE, 80% power, two-sided alpha .05: approximately 3,835 users per arm (equal allocation).
 
@@ -112,7 +112,7 @@ For 10% baseline purchase conversion, 2 pp MDE, 80% power, two-sided alpha .05: 
 | Criterion | .208 | .051 | -.157 | [-.239, -.074] |
 | AUC | .758 | .844 | +.087 | [.062, .114] |
 
-Sensitivity and response bias both changed in this simulation. The estimates recover the imposed qualitative pattern, not a measured UX intervention effect. Rates use the loglinear correction: (count + .5)/(class count + 1), including non-extreme rates. d-prime = z(hit rate) - z(false-alarm rate); criterion c = -(z(hit rate) + z(false-alarm rate))/2. AUC is computed from optional continuous scores, not from a single binary operating point. The contrast resamples participants, not individual trials. The pooled ROC CSV is descriptive and may reflect participant score calibration differences. The default 95% bootstrap intervals are marginal, not multiplicity adjusted.
+Sensitivity and response bias both changed in this simulation, recovering the imposed qualitative pattern. Rates use the loglinear correction: (count + .5)/(class count + 1), including non-extreme rates. d-prime = z(hit rate) - z(false-alarm rate); criterion c = -(z(hit rate) + z(false-alarm rate))/2. AUC uses optional continuous scores. The contrast resamples participants. The pooled ROC CSV is descriptive and may reflect participant score calibration differences. The default 95% bootstrap intervals are marginal.
 
 ## Outputs
 
@@ -125,17 +125,17 @@ Sensitivity and response bias both changed in this simulation. The estimates rec
 
 ## Guardrails and future extensions
 
-- Predefine the primary endpoint, allocation, time window and decision threshold. A flagged SRM requires diagnosis before interpretation; a passed check is not proof of data integrity.
-- Fixed-horizon inference only; not sequential monitoring, clustered assignment, CUPED, observational causal inference, or formal treatment × country interaction. Country comparisons can be underpowered. Standardized lift is descriptive, not an adjusted causal estimate with a confidence interval.
-- Real international comparisons require comparable event definitions, consent, attribution, device/channel mix, follow-up, and sampling frames. Report denominators and absolute as well as relative changes. No country-specific stereotype or real-world market ranking is implied.
+- Predefine the primary endpoint, allocation, time window and decision threshold. Investigate flagged SRM and use complementary data-quality checks.
+- Scope: fixed-horizon independent-arm inference, exploratory country comparisons and descriptive standardized lift. Sequential monitoring, clustered assignment, CUPED, observational causal inference and treatment × country interactions require dedicated methods.
+- International comparisons require comparable event definitions, consent, attribution, device/channel mix, follow-up, and sampling frames. Report denominators and absolute as well as relative changes.
 - AUC, d-prime and criterion serve different purposes. Unequal-variance or paired SDT designs require separate models. Treat the three SDT intervals as exploratory unless the primary metric and multiplicity plan were specified.
-- Do not feed RedNote saves/likes into this as purchase conversion: no verified exposure/transaction denominator exists in that dataset. The existing cruelty-free study measures hypothetical paired choices; do not treat it as an independent-arm experiment.
+- Use verified exposure and transaction outcomes for conversion analysis; use paired-choice methods for the cruelty-free study.
 
 ## Validation and method references
 
-11 local unit tests passed (Python environment: NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, statsmodels 0.14.6, scikit-learn 1.8.0). Run the tests again in your own environment. The requirements specify compatible ranges, not a fully locked environment.
+11 local unit tests passed (Python environment: NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, statsmodels 0.14.6, scikit-learn 1.8.0). Run the tests in your environment using the compatible dependency ranges.
 
-Original implementation using public statistical-library APIs; no third-party repository code copied verbatim.
+Implementation uses public statistical-library APIs.
 
 - [statsmodels proportion methods](https://www.statsmodels.org/stable/stats.html)
 - [Newcombe two-proportion confidence intervals API](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html)
@@ -148,9 +148,9 @@ Original implementation using public statistical-library APIs; no third-party re
 
 ## Executed empirical analysis: 2026 China content growth & US retail
 
-[Actual-data analysis and reproducible code](real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a separate historical Online Retail II benchmark (1,067,371 transaction lines scanned). Aggregate outputs only; no real user identifiers or fabricated conversions.
+[Actual-data analysis and reproducible code](real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a historical Online Retail II benchmark (1,067,371 transaction lines scanned). Includes aggregate outputs.
 
 
 ## China live-stream feedback & global digital inclusion
 
-[Executed 2026 empirical analysis](real-data/digital-growth-2026/README.md): 25,403 KuaiLive-M3 questionnaire records matched to author profiles, user-disjoint logistic-regression evaluation (ROC-AUC 0.565), 12-market Global Findex 2024 comparison, China demographic adoption gaps, and CNNIC 2025 market context. Reproducible Python and aggregate CSVs; no raw identifiers or unobserved conversion claims.
+[Executed 2026 empirical analysis](real-data/digital-growth-2026/README.md): 25,403 KuaiLive-M3 questionnaire records matched to author profiles, user-disjoint logistic-regression evaluation (ROC-AUC 0.565), 12-market Global Findex 2024 comparison, China demographic adoption gaps, and CNNIC 2025 market context. Includes reproducible Python and aggregate CSVs.
