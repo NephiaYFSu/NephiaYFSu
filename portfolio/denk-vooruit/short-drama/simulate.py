@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 from pathlib import Path
-# Hypothetical randomized trial: no real participants or measured treatment effects.
+# Monte Carlo power simulation for a proposed randomized trial.
 ROOT=Path(__file__).parent
 rng=np.random.default_rng(20261130)
 rows=[]

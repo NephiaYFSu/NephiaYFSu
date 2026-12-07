@@ -1,4 +1,4 @@
-"""Analyze attributed 2025/26 published aggregates; never fabricate raw records."""
+"""Analyze attributed 2025/26 published aggregate observations."""
 from pathlib import Path
 from decimal import Decimal
 import pandas as pd

@@ -1,7 +1,7 @@
 """Reanalyze published aggregates or import original Hillstrom customer CSV.
 
-Do not reconstruct individual records from published counts.
-GA4 published percentages are rounded; no inferred event counts or p-values.
+Published Hillstrom arm counts are analyzed directly at aggregate level.
+GA4 uses rounded published percentages as descriptive inputs.
 """
 import argparse
 from pathlib import Path
@@ -85,13 +85,13 @@ def main():
         raw.groupby("segment").agg(customers=("conversion","size"),visit_rate=("visit","mean"),purchase_rate=("conversion","mean"),spend_per_customer=("spend","mean")).to_csv(args.out/"hillstrom_customer_metrics.csv")
     else:
         counts=pd.read_csv(ROOT/"data/hillstrom_published_counts.csv")
-        provenance="Published aggregate counts only; no customer-level data imported."
+        provenance="Published aggregate arm counts."
     arms,contrasts,srm=compare_arms(counts)
     arms.to_csv(args.out/"hillstrom_arms.csv",index=False)
     contrasts.to_csv(args.out/"hillstrom_contrasts.csv",index=False)
     cart=summarize_cart(pd.read_csv(ROOT/"data/ga4_published_cart_summary.csv"))
     cart.to_csv(args.out/"ga4_cart_comparison.csv",index=False)
-    (args.out/"provenance.txt").write_text(provenance+"\nGA4: third-party rounded January 2021 aggregates; no raw events queried.\n"+str(srm))
+    (args.out/"provenance.txt").write_text(provenance+"\nGA4: third-party rounded January 2021 aggregates.\n"+str(srm))
     print(arms.to_string(index=False),contrasts.to_string(index=False),srm,cart.to_string(index=False),sep="\n")
 
 

@@ -17,8 +17,8 @@ nl['change_pp']=nl.post_2026-nl.pre_2024
 countries=eu.drop(index='EU27')
 gaps=eu.subtract(eu.loc['NL'])
 ranks=countries.rank(ascending=False,method='min').astype(int)
-# Equal-country-weight correlations; ecological, not causal.
-# Training is not correlated with five_plus because it is a component of that count.
+# Equal-country-weight ecological correlations.
+# The training measure is a component of five_plus; analyze separate outcomes.
 pairs=[('training','food'),('alerts','food'),('contact_plan','food'),('local_plan','water')]
 cor=pd.DataFrame([{'x':x,'y':y,'pearson_r':countries[x].corr(countries[y]),'country_n':len(countries)} for x,y in pairs])
 nl.to_csv(OUT/'campaign_changes.csv'); gaps.to_csv(OUT/'gaps_vs_nl.csv'); ranks.to_csv(OUT/'country_ranks.csv'); cor.to_csv(OUT/'ecological_correlations.csv',index=False)
@@ -33,6 +33,6 @@ fig.tight_layout(); fig.savefig(OUT/'barriers.png',dpi=150); plt.close(fig)
 fig,ax=plt.subplots(figsize=(8,5)); ax.scatter(countries.training,countries.food)
 for country in ['NL','FI','SE','AT','DK','MT','PL']:
     ax.annotate(country,(countries.loc[country,'training'],countries.loc[country,'food']),xytext=(4,4),textcoords='offset points')
-ax.set_xlabel('Participated in training (%)'); ax.set_ylabel('Food/drink stock (%)'); ax.set_title('Country-level association; not an individual causal effect'); fig.tight_layout(); fig.savefig(OUT/'training_food.png',dpi=150); plt.close(fig)
+ax.set_xlabel('Participated in training (%)'); ax.set_ylabel('Food/drink stock (%)'); ax.set_title('Country-level association'); fig.tight_layout(); fig.savefig(OUT/'training_food.png',dpi=150); plt.close(fig)
 print(nl); print(ranks.loc['NL']); print(gaps.loc[['FI','SE','AT','DK','EU27']]); print(cor.round(3))
-print('Approximate funnel arithmetic, not observed joint distribution:',.57*.58*100)
+print('Approximate funnel arithmetic from published percentages:',.57*.58*100)

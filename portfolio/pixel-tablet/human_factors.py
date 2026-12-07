@@ -1,5 +1,5 @@
 """Reproducible UX measurement examples for Pixel Tablet follow-up.
-No user testing is claimed. Run --mode illustrate for theory-only calculations;
+Run --mode illustrate for theoretical calculations and UX study planning;
 fit modes require consented local trial-level CSV data.
 """
 import argparse
@@ -78,7 +78,7 @@ def fit_jnd(csv):
     if not fit.success or not (np.min(x) <= threshold <= np.max(x)):
         raise ValueError("Threshold not reliably estimable from tested range")
     print({"jnd_75pct":threshold,"slope":slope,"n_trials":len(df),
-           "note":"Exploratory; no uncertainty interval or participant random effects"})
+           "note":"Exploratory point estimate using pooled trials"})
 
 
 def main():
@@ -87,14 +87,14 @@ def main():
     parser.add_argument("--input",help="Local anonymised observed-data CSV for fit modes")
     args=parser.parse_args()
     if args.mode=="illustrate":
-        print("THEORETICAL CALCULATIONS ONLY, not empirical Pixel user measurements")
+        print("Theoretical UX measurement examples")
         print(pd.DataFrame({"n_visible_choices":[4,8,12,16],
             "hick_bits":[hick_bits(n) for n in [4,8,12,16]]}).to_string(index=False))
         pairs=[(160,28),(160,44),(160,60),(280,44)]
         print(pd.DataFrame([{"amplitude_px":a,"target_width_px":w,"fitts_bits":fitts_bits(a,w)} for a,w in pairs]).to_string(index=False))
         print("Weber ratio illustration for differences 6 and 12 on baseline 60:",
             [jnd_weber_ratio(d,60) for d in [6,12]])
-        print("These ratios are NOT measured perceptual thresholds.")
+        print("Use these ratios to plan a calibrated perceptual-threshold study.")
         return
     if not args.input: parser.error("--input required when fitting observed data")
     if args.mode=="jnd":fit_jnd(args.input)

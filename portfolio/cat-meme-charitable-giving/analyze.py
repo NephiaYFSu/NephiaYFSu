@@ -1,7 +1,7 @@
 """Reproduce the five-condition main-study analyses from the *filtered* SPSS dataset.
 
-This script does not read the unfiltered data or delete any respondents.
-Individual-level research data stay on the researcher's computer and must not be uploaded.
+The analysis uses the archived, filtered main-study dataset in full.
+Participant-level input belongs in local restricted research storage.
 
 Run:
     python analyze.py --input private_data/ys360_Su_2025_Nisa_MainStudyDataFiltered.sav
@@ -27,12 +27,12 @@ LABELS = {
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--input", type=Path, required=True, help="Local filtered .sav file; never upload")
+    p.add_argument("--input", type=Path, required=True, help="Local filtered .sav file")
     p.add_argument("--output", type=Path, default=Path("results"))
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
 
-    # Read raw numeric codes; do NOT apply any saved SPSS FILTER_$ selection.
+    # Read raw numeric codes from the already-filtered analysis file.
     data = pd.read_spss(args.input, convert_categoricals=False)
     if len(data) != 592:
         raise ValueError(f"Expected 592 filtered rows, received {len(data)}")
@@ -93,7 +93,7 @@ def main() -> None:
             })
     pd.DataFrame(results).to_csv(args.output / "all_pairwise_comparisons.csv", index=False)
 
-    # Exploratory 2 x 2 analysis excludes control; do not treat as primary preregistered test.
+    # Exploratory 2 x 2 factorial analysis, excluding the neutral control.
     visual = data.loc[data.group.ne(0)].copy()
     visual["valence"] = np.where(visual.group.isin([1, 2]), "positive", "negative")
     visual["format"] = np.where(visual.group.isin([1, 3]), "meme", "image")

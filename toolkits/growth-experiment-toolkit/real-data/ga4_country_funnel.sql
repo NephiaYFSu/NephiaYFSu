@@ -1,6 +1,6 @@
 -- GoogleSQL: public, obfuscated Google Merchandise Store event data.
 -- Run in BigQuery US location using your own authorized project.
--- One row per country x device, session-level denominator; no experimental assignment.
+-- Observational session-level table, one row per country x device.
 -- Full 3-month public sample. Change both dates together for other windows.
 WITH events AS (
   SELECT user_pseudo_id,
@@ -39,6 +39,6 @@ SELECT first_event.country AS country,
 FROM sessions
 GROUP BY country,device
 ORDER BY sessions DESC;
--- Co-occurrence is NOT a strictly ordered funnel. Events may skip stages.
--- Cross-session users may appear in multiple market/device cells: do not sum users.
--- No purchase-event count is substituted for purchase sessions.
+-- Funnel measures describe session-level event co-occurrence.
+-- Deduplicate across market/device cells for a global user count.
+-- Purchase outcome counts sessions containing a purchase event.

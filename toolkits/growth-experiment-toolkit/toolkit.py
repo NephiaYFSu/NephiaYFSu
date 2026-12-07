@@ -145,7 +145,7 @@ def sdt(df):
 
 
 def sdt_contrast(metrics, repetitions=2000, seed=44):
-    """Independent participant bootstrap, not trial-level resampling; percentile CI for B-A."""
+    """Independent participant-level bootstrap; percentile CI for B-A."""
     if repetitions<100: raise ValueError('Use at least 100 bootstrap draws')
     rng=np.random.default_rng(seed); rows=[]
     for metric in ['d_prime','criterion','auc']:
