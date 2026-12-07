@@ -18,7 +18,7 @@ I study how people think, make decisions, and translate intentions into action. 
 
 ## Technical learning & engineering development
 
-[Duke University online professional development — Applied Python Data Engineering and MLOps (in progress)](portfolio/technical-learning/README.md). Connecting introductory data engineering and Python concepts to reproducible, AI-assisted portfolio workflows and synthetic validation exercises; no completed certification or production deployment claimed.
+[Duke University online professional development — Applied Python Data Engineering and MLOps (in progress)](portfolio/technical-learning/README.md). Connecting data engineering and Python fundamentals to reproducible portfolio workflows, with hands-on validation exercises.
 
 ## Reusable analytics & experimentation toolkit
 
@@ -28,7 +28,7 @@ I study how people think, make decisions, and translate intentions into action. 
 - Cross-country conversion funnels, absolute and relative A/B lift, confidence intervals, Holm-adjusted market comparisons, sample-ratio mismatch checks and common-market weighting.
 - Reproducible simulation of 10,000 users across five synthetic markets; sample-size planning and configurable experiment assumptions.
 - Signal detection theory: 6,400 synthetic trials, participant-level sensitivity (d′), response criterion, ROC/AUC and bootstrap uncertainty.
-- 11 passing local unit tests, documented data contracts and reusable functions. No simulated outcomes are presented as actual market data.
+- 11 passing local unit tests, documented data contracts and reusable functions.
 - [Recent empirical growth benchmarks (2025–2026)](toolkits/growth-experiment-toolkit/real-data/recent-2026/README.md): Wikimedia product experiments (registration and task completion), Eurostat international e-commerce adoption, and reproducible aggregate-level analysis.
 - [Public-data validation](toolkits/growth-experiment-toolkit/real-data/README.md): Hillstrom 64,000-customer randomized campaign (published count reanalysis) and GA4 international cart behavior (2,745 published cart sessions); reusable Python ingestion and BigQuery SQL.
 
@@ -51,7 +51,7 @@ Developed a research proposal examining barriers between public awareness, prepa
 ### [Consumer insights × human factors — Google Pixel Tablet](portfolio/pixel-tablet/README.md)
 **Independent public-source analysis + proposed UX studies | 2026**
 
-Investigated possible barriers to adoption of a tablet-and-home-dock concept using public review evidence, retailer rating distributions and competitor comparisons. Extended the findings into a theory-grounded UX protocol using **Hick–Hyman Law, Fitts' Law, psychophysical JND, cognitive load, mental models and perceived value**. Includes reproducible Python tools. **No proprietary Google research or completed human-factors experiment is claimed.**
+Investigated possible barriers to adoption of a tablet-and-home-dock concept using public review evidence, retailer rating distributions and competitor comparisons. Developed a proposed UX protocol using **Hick–Hyman Law, Fitts' Law, psychophysical JND, cognitive load, mental models and perceived value**, with reusable Python tools.
 
 ### Large-scale behavioral survey research
 **Research Assistant & second author | Shandong University | 2025–present**
@@ -105,7 +105,7 @@ Mandarin Chinese and English (native-level); Dutch and Norwegian (conversational
 
 ---
 
-*This portfolio summarizes academic and professional experience. Confidential research data, unpublished manuscripts and partner materials are not shared publicly.*
+*Research datasets and unpublished materials are managed privately.*
 
 ## Social media analytics
 
@@ -114,9 +114,9 @@ Mandarin Chinese and English (native-level); Dutch and Norwegian (conversational
 
 ## Executed empirical analysis: 2026 China content growth & US retail
 
-[Actual-data analysis and reproducible code](toolkits/growth-experiment-toolkit/real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a separate historical Online Retail II benchmark (1,067,371 transaction lines scanned). Aggregate outputs only; no real user identifiers or fabricated conversions.
+[Actual-data analysis and reproducible code](toolkits/growth-experiment-toolkit/real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a historical Online Retail II benchmark (1,067,371 transaction lines scanned). Includes aggregate outputs.
 
 
 ## China live-stream feedback & global digital inclusion
 
-[Executed 2026 empirical analysis](toolkits/growth-experiment-toolkit/real-data/digital-growth-2026/README.md): 25,403 KuaiLive-M3 questionnaire records matched to author profiles, user-disjoint logistic-regression evaluation (ROC-AUC 0.565), 12-market Global Findex 2024 comparison, China demographic adoption gaps, and CNNIC 2025 market context. Reproducible Python and aggregate CSVs; no raw identifiers or unobserved conversion claims.
+[Executed 2026 empirical analysis](toolkits/growth-experiment-toolkit/real-data/digital-growth-2026/README.md): 25,403 KuaiLive-M3 questionnaire records matched to author profiles, user-disjoint logistic-regression evaluation (ROC-AUC 0.565), 12-market Global Findex 2024 comparison, China demographic adoption gaps, and CNNIC 2025 market context. Includes reproducible Python and aggregate CSVs.

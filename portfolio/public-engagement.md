@@ -16,5 +16,5 @@ Contributed theoretical foundations and pitch development within the project tea
 ## Transferable insight
 A conversion problem should be diagnosed before an intervention is selected: segmentation, motivation and friction may explain why people do not progress to the next action.
 
-## Status
-Research proposal under development; no completed interviews, causal findings or campaign impact claimed. Internal client materials are withheld.
+## Current focus
+Research proposal under development, focusing on audience segmentation, qualitative research and intervention design.

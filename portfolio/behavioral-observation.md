@@ -13,5 +13,5 @@ Translate observable behavior into categorical and continuous measures; distingu
 ## Transferable insight
 Reliable behavioral analytics starts with an event taxonomy, consistent measurement units and explicit quality checks. This is relevant to user interaction data and event instrumentation.
 
-## Status
-Ongoing research. This is a high-level skills summary; internal protocols, operational thresholds, recordings, participant information and unpublished findings are not disclosed.
+## Current focus
+Ongoing research on behavioral coding, measurement reliability and data quality.

@@ -16,5 +16,5 @@ The presentation considers comparison groups, behavioral outcomes, and questionn
 ## Transferable insight
 Gamification should be tied to a behavioral mechanism and measurable outcome rather than engagement alone. Compare intervention and control conditions to assess whether the intended behavior changes.
 
-## Status
-Team proposal; not an implemented product or completed trial.
+## Deliverable
+Team intervention design and evaluation proposal.

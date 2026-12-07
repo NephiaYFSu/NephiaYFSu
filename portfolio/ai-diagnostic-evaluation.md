@@ -13,5 +13,5 @@ Literature search, study selection and quality assessment, and extraction of dia
 ## Transferable insight
 Model assessment requires more than a single headline metric. Metric choice should reflect the intended decision, relevant error costs and study quality.
 
-## Status
-Academic evidence-evaluation presentation, not a trained or deployed AI system. The source deck is marked confidential and is not reproduced; no internal results or graphics are disclosed.
+## Deliverable
+Team academic presentation on diagnostic evidence and performance evaluation.

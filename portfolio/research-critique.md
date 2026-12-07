@@ -16,5 +16,5 @@ Outlined a randomized comparison of game-based training, traditional training an
 ## Transferable insight
 Separate correlation from causation, distinguish stated intentions from observed behavior, and design experiments around clearly specified outcomes.
 
-## Status
-Individual critique and follow-up study proposal. Expected outcomes are hypotheses, not observed results.
+## Deliverable
+Individual critique and follow-up experimental design.

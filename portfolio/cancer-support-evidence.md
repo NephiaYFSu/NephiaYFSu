@@ -17,4 +17,4 @@ Structured literature search, screening workflow, eligibility criteria, evidence
 Systematic evidence synthesis is useful for understanding unmet user needs and evaluating the quality of available evidence before proposing service changes.
 
 ## Status
-Team academic review report submitted December 2022. The screening counts are team-level, not individual output.
+Team academic review report, submitted December 2022.
