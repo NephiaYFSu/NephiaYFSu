@@ -15,6 +15,11 @@ I study how people think, make decisions, and translate intentions into action. 
 |:---:|:---:|:---:|:---:|
 | Participants in independent research pilot | Participants in collaborative quantitative study | Events personally led | Chinese provinces covered by admissions outreach |
 
+
+## Technical learning & engineering development
+
+[Duke University online professional development — Applied Python Data Engineering and MLOps (in progress)](portfolio/technical-learning/README.md). Connecting introductory data engineering and Python concepts to reproducible, AI-assisted portfolio workflows and synthetic validation exercises; no completed certification or production deployment claimed.
+
 ## Reusable analytics & experimentation toolkit
 
 ### [Global User Analytics & Behavioral Experimentation Toolkit](toolkits/growth-experiment-toolkit/README.md)

@@ -1,0 +1,16 @@
+# Local restricted research data must never be committed.
+*.sav
+*.zsav
+*.por
+*.xlsx
+*.parquet
+*.zip
+*.csv
+!recognition_results.csv
+!paired_results.csv
+private/
+restricted/
+data/
+raw/
+outputs/
+__pycache__/

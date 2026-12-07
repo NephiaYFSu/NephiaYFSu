@@ -43,3 +43,7 @@ Source: team report dated 5 March 2025, pp. 5–6 and 25–31. The abstract's St
 Run `pip install pandas numpy scipy`, then `python analyze.py`.
 
 [Recognition results](recognition_results.csv) · [Paired results](paired_results.csv) · [Python script](analyze.py) · [Back to profile](../../README.md)
+
+## Confidential-data workflow
+
+[View the privacy-preserving data engineering workflow](data_workflow.md). This methods-only exhibit is separate from the historical aggregate reanalysis above. Confidential survey files, participant-level tables, private codebooks, and new empirical results are not published in this repository. The public workflow describes the process without disclosing the underlying records.

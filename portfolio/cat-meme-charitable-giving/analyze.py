@@ -39,8 +39,14 @@ def main() -> None:
     if not {"GROUP", "DONATION"}.issubset(data.columns):
         raise KeyError("Expected GROUP and DONATION columns")
     data = data.copy()
-    data["group"] = pd.to_numeric(data["GROUP"], errors="raise").astype(int)
-    data["allocation_yuan"] = pd.to_numeric(data["DONATION"], errors="raise") - 1
+    group_codes = pd.to_numeric(data["GROUP"], errors="raise")
+    donation_codes = pd.to_numeric(data["DONATION"], errors="raise")
+    if not group_codes.isin(LABELS).all():
+        raise ValueError("GROUP must contain integer codes 0–4; no truncation allowed")
+    if not donation_codes.isin(range(1, 7)).all():
+        raise ValueError("DONATION must contain integer codes 1–6; verify source labels")
+    data["group"] = group_codes.astype(int)
+    data["allocation_yuan"] = donation_codes - 1
     if set(data.group.unique()) != set(LABELS):
         raise ValueError(f"Unexpected group codes: {sorted(data.group.unique())}")
     if data["allocation_yuan"].isna().any():

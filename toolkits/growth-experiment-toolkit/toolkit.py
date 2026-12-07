@@ -38,6 +38,8 @@ def validate_users(df):
     cols = ['user_id','country','variant',*STAGES]
     if not set(cols) <= set(df) or df.empty or df[cols].isna().any().any():
         raise ValueError('Missing required data or empty input')
+    if df.country.eq("ALL").any():
+        raise ValueError("ALL is reserved for pooled results")
     if df.user_id.duplicated().any() or not df.variant.isin(['A','B']).all():
         raise ValueError('One row per randomized user; variant must be A/B')
     if not df[STAGES].isin([0,1]).all().all() or (df.cart > df.clicked).any() or (df.converted > df.cart).any():
@@ -123,6 +125,8 @@ def sdt(df):
     cols=['participant_id','variant','signal','response']
     if not set(cols)<=set(df) or df.empty or df[cols].isna().any().any() or not df[['signal','response']].isin([0,1]).all().all():
         raise ValueError('Invalid SDT trials')
+    if not df.variant.isin(['A', 'B']).all():
+        raise ValueError('SDT variant must be A/B')
     if df.groupby('participant_id').variant.nunique().gt(1).any():
         raise ValueError('Independent-arm design: participant cannot occur in both arms')
     if 'score' in df and not np.isfinite(df.score).all():
@@ -157,7 +161,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--users'); p.add_argument('--trials')
     p.add_argument('--n',type=int,default=2000); p.add_argument('--seed',type=int,default=42)
     p.add_argument('--allocation',type=float,default=.5); p.add_argument('--out',default='outputs'); a=p.parse_args()
-    out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
+    out = Path(a.out)
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        p.error('--out must be a new or empty directory; never mix runs')
+    out.mkdir(parents=True, exist_ok=True)
     users=pd.read_csv(a.users) if a.users else simulate_users(a.n,a.seed,allocation=a.allocation)
     trials=pd.read_csv(a.trials) if a.trials else simulate_sdt(seed=a.seed+1)
     ab=ab_test(users,a.allocation); sd=sdt(trials); contrast=sdt_contrast(sd,seed=a.seed+2)

@@ -39,6 +39,18 @@ class ToolkitTests(unittest.TestCase):
         t=sdt(simulate_sdt(120,80)); r=sdt_contrast(t,1000).set_index('metric')
         self.assertGreater(r.loc['d_prime','difference'],.2)
         self.assertLess(r.loc['criterion','difference'],0)
+    def test_reserved_country(self):
+        x = simulate_users(100)
+        x.loc[0, 'country'] = 'ALL'
+        with self.assertRaises(ValueError):
+            funnel(x)
+
+    def test_sdt_invalid_variant(self):
+        x = simulate_sdt()
+        x.loc[x.variant.eq('A'), 'variant'] = 'C'
+        with self.assertRaises(ValueError):
+            sdt(x)
+
     def test_sdt_missing_class(self):
         x=simulate_sdt(); x=x[x.signal==1]
         with self.assertRaises(ValueError): sdt(x)

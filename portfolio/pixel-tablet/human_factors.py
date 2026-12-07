@@ -11,17 +11,20 @@ import statsmodels.formula.api as smf
 
 
 def hick_bits(n):
-    if n < 1: raise ValueError("n >= 1 required")
+    if not np.isfinite(n) or n < 1 or n % 1 != 0:
+        raise ValueError("n must be a positive integer")
     return np.log2(n + 1)
 
 
 def fitts_bits(amplitude, width):
-    if amplitude < 0 or width <= 0: raise ValueError("A >= 0; W > 0 required")
+    if not np.isfinite([amplitude, width]).all() or amplitude < 0 or width <= 0:
+        raise ValueError("Finite A >= 0 and W > 0 required")
     return np.log2(1 + amplitude / width)
 
 
 def jnd_weber_ratio(jnd, baseline):
-    if jnd < 0 or baseline <= 0: raise ValueError("Invalid JND/baseline")
+    if not np.isfinite([jnd, baseline]).all() or jnd < 0 or baseline <= 0:
+        raise ValueError("Invalid JND/baseline")
     return jnd / baseline
 
 
@@ -30,15 +33,23 @@ def fit_linear(csv, kind):
     if kind == "hick":
         needed = {"participant", "n_options", "decision_time_ms"}
         if not needed <= set(df): raise ValueError(f"Required: {needed}")
-        df["bits"] = np.log2(pd.to_numeric(df.n_options) + 1)
+        options = pd.to_numeric(df.n_options, errors="raise")
+        if not np.isfinite(options).all() or not (options >= 1).all() or not (options % 1 == 0).all():
+            raise ValueError("n_options must be positive integers")
+        df["bits"] = np.log2(options + 1)
         outcome = "decision_time_ms"
     else:
         needed = {"participant", "amplitude_px", "target_width_px", "movement_time_ms"}
         if not needed <= set(df): raise ValueError(f"Required: {needed}")
-        df["bits"] = np.log2(1 + pd.to_numeric(df.amplitude_px) / pd.to_numeric(df.target_width_px))
+        amplitude = pd.to_numeric(df.amplitude_px, errors="raise")
+        width = pd.to_numeric(df.target_width_px, errors="raise")
+        if not np.isfinite(amplitude).all() or not np.isfinite(width).all() or not (amplitude >= 0).all() or not (width > 0).all():
+            raise ValueError("Invalid amplitude or target width")
+        df["bits"] = np.log2(1 + amplitude / width)
         outcome = "movement_time_ms"
-    if df[outcome].isna().any() or len(df) < 30:
-        raise ValueError("At least 30 complete observed trials required")
+    df[outcome] = pd.to_numeric(df[outcome], errors="raise")
+    if len(df) < 30 or not np.isfinite(df[outcome]).all() or not (df[outcome] > 0).all() or df.participant.isna().any() or df.participant.nunique() < 2 or df.bits.nunique() < 2:
+        raise ValueError("Need >=30 complete positive-time trials, >=2 participants and varying task difficulty")
     # Clustered standard errors account for multiple trials from participants.
     result = smf.ols(f"{outcome} ~ bits", data=df).fit(
         cov_type="cluster", cov_kwds={"groups":df["participant"]})
@@ -53,8 +64,8 @@ def fit_jnd(csv):
     if not {"difference", "correct"} <= set(df):
         raise ValueError("Need difference and correct columns")
     x = df.difference.to_numpy(dtype=float)
-    y = df.correct.to_numpy(dtype=int)
-    if len(x) < 30 or len(np.unique(x)) < 4 or not np.isin(y, [0,1]).all():
+    y = pd.to_numeric(df.correct, errors="raise").to_numpy(dtype=float)
+    if len(x) < 30 or not np.isfinite(x).all() or (x < 0).any() or len(np.unique(x)) < 4 or not np.isin(y, [0,1]).all() or len(np.unique(y)) < 2:
         raise ValueError("Need >=30 trials across >=4 differences; correct is 0 or 1")
     # P(correct)=0.5+0.5*logistic((difference-threshold)/slope)
     def loss(log_params):

@@ -1,0 +1,24 @@
+# Private research inputs and granular outputs
+/data/
+/private/
+/evidence/
+/raw/
+/outputs/
+*.csv
+*.tsv
+*.xlsx
+*.zip
+*.mp4
+*.mov
+*_results.json
+*.env
+
+# Private analysis implementation
+*.mjs
+*.js
+*.py
+*.R
+*.r
+*.ipynb
+/code/
+/scripts/
