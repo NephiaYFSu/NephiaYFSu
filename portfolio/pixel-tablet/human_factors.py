@@ -102,3 +102,10 @@ def main():
 
 
 if __name__=="__main__":main()
+
+
+def design_scenario(distance, width, choices, baseline, delta):
+    """Theoretical indices only. Keep motor and decision loads separate."""
+    return dict(movement_bits=fitts_bits(distance,width),
+                decision_bits=hick_bits(choices),
+                relative_change=jnd_weber_ratio(delta,baseline))

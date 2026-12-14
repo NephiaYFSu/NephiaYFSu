@@ -1,5 +1,31 @@
 # China Live-stream Feedback & Global Digital Inclusion
 
+## Which friction should a marketplace remove first?
+
+**Consumer mechanism.** A bol.com shopper may arrive with a shortlist and pay a comparison cost switching tabs. A RedNote viewer may first need evidence that a problem merits action. Preserve shortlist context on mobile, then test a source-linked product card for discovery. The PDF's mobile web and desktop rates are cross-industry benchmarks.
+
+### Data, units and results
+
+| Source and period | Unit and denominator | Decision boundary |
+|---|---|---|
+| Findex 2024 | Survey-weighted adults aged 15+ within market or subgroup. Account, phone, internet, online purchase and digital merchant payment percentages | Blank indicators stay unavailable. China urban and rural shopping participation differs by 15.43 percentage points. Test low-bandwidth checkout and payment clarity separately. |
+| KuaiLive-M3 2026 release | Polar questionnaire responses after removing tipping. AP uses recommendation-positive as target, negative AP reverses it | Selected feedback excludes unasked viewers. Static profile time is unverified. Use for offline diagnostics only. |
+| Proposed mobile funnel, seven days | Unique qualified clicks per exposed user, paid buyers per clicker, refunds per paid order | Instrument each platform independently. Record comparison time, errors, payment failures and backtracking. |
+| Proposed merchant trial, 30 days plus returns | Opt-in per invited seller and incremental contribution per assigned seller | Randomize invitation within margin and ad-experience bands. Include nonparticipants. |
+
+[Validation](../../../../results/feedback.csv) · [Calibration](../../../../results/calibration.csv) · [Simulator](../../../../lab/simulator.py) · [Run](../../../../RESEARCH.md)
+
+User holdout reproduces .565 ROC-AUC. Author holdout gives .559 and joint holdout .544. In the joint test, positive AP .884 is close to .871 prevalence. Negative AP is .146. Balanced weighting worsens Brier from .113 to .258. The default model barely improves on the prior. PR area uses average precision. Calibration bins below ten responses are suppressed.
+
+### Product decisions and experiments
+
+1. Give explicit hide and undo controls priority over inferred preferences. Randomize access to improved controls by viewer. Measure repeated unwanted impressions and accidental suppression.
+2. Compare sticky attribute tables against current navigation by shopper. Track completed qualified comparisons and verified contribution, with returns and accessibility as guardrails.
+3. Offer a capped test budget to first-time advertisers. Show repeat sellers contribution after refunds. Compare invitation arms and measure cannibalization. Simulator defaults are editable assumptions with one order per acquired buyer.
+
+**中文摘要**　跨市场指标按人群及时间单列。双重隔离后，静态画像不足以可靠识别负反馈。优先验证用户控制、信息透明度和商家增量利润。
+
+
 Independent analysis of public datasets, executed locally on December 5, 2026. Each source is analyzed separately according to its unit of observation.
 
 ## KuaiLive-M3 (2026)

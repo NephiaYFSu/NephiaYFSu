@@ -1,5 +1,24 @@
 # Google Pixel Tablet — Consumer Insights × Human Factors
 
+## What should the bundle explain before purchase?
+
+**Mechanism.** A visible speaker can imply independent playback. The sound and charging benefits of a dock can coexist with an incorrect mental model of what survives detachment.
+
+### Evidence and method
+
+[Source-coded needs](../../results/needs.csv) · [Rating uncertainty](../../results/ratings_delta.csv) · [Design simulator](scenario.py) · [Rebuild](../../RESEARCH.md)
+
+All five editorial sources mention both dock benefits and limitations. Three discuss price. Source counts measure recurring topics across reviews. Compare the 394 bundle and 304 standalone ratings using a 2 × 5 chi-square test and 10,000 independent within-listing multinomial resamples. Selection by price, purchase period, variant and reviewer motivation can shift the distributions. Pointwise intervals condition on the observed mix.
+
+### Results and prioritization
+
+1. **Expectation accuracy first.** Bundle minus standalone mean stars is −.149 (95% interval −.285 to −.013). Distribution association is small (Cramér’s V .129). Show a docked versus detached capability table before checkout and measure comprehension.
+2. **Control access next.** Five-star share differs by −9.4 percentage points, while four-or-more differs by −4.8. Investigate friction in otherwise positive household use. Compare a larger primary control and progressive disclosure with the current menu. Track errors, completion, workload and accessibility.
+3. **Price architecture after comprehension.** Test standalone, optional dock and bundle choices with randomized prices and an opt-out. Estimate preference conditional on correct feature knowledge. Avoid interpreting historical launch prices as willingness to pay.
+
+**中文摘要**　两个列表的评分分布有差异，购买者自选限制了因果解释。先验证用户能否理解脱离底座后保留的功能，再测试操作成本与价格权衡。理论指数与真实评分独立展示。
+
+
 **A completed public-source exploratory analysis, extended into a reproducible behavioural-science UX research programme.**  
 **Context:** Independent follow-up to a Utrecht University Research in a Corporate Setting project option (2026), using public product and consumer evidence.
 

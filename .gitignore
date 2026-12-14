@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env*
+*.log
+*.xlsx
+*.parquet
+.venv/
+private_data/
+*.mp4
+*.mov
+*.zip
+*Master.csv
+rednote_notes.csv
+live_questionnaire.csv
+author_profile.csv
+*review.csv
