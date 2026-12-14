@@ -1,5 +1,37 @@
 # Global User Analytics & Behavioral Experimentation Toolkit
 
+## When is a statistically credible result worth shipping?
+
+**Mechanism.** Better discrimination and a more liberal response criterion can both raise hits. The latter can raise false alarms too. Match the operating point to the consequences of each error.
+
+### Evidence, method and decision
+
+[Core](toolkit.py) · [Evaluation](evaluation.py) · [Tests](test_evaluation.py) · [Reproduction](../../RESEARCH.md)
+
+| Decision | Method and assumptions | Action |
+|---|---|---|
+| Can we detect a worthwhile change? | Equal allocation, independent binary outcomes, fixed baseline and two-sided power. Invert required_n for positive MDE. | Compare MDE with the break-even absolute lift before enrolling. |
+| Is the experiment trustworthy? | One randomized row per user. Exact SRM test against planned allocation. Fixed-horizon Fisher and Newcombe, Holm within country family. | Investigate any hold before interpreting lift. |
+| Can we reduce variance? | CUPED requires a pre-treatment predictor unaffected by assignment. Percentile bootstrap resamples independent units within arms. | For clustered trials resample whole clusters. Refit adjustment in resamples if coefficient uncertainty matters. |
+| May we stop early? | Bonferroni across a fixed maximum number of valid cumulative looks. | Precommit schedule and endpoint. Stop at first crossing. |
+| Does response differ? | HC3 interaction contrast for a prespecified binary segment, both arms represented. | Correct across multiple segment searches. Confirm in a fresh trial. |
+| Is a model safe to use? | Check group overlap and feature timestamps. Evaluate ROC, average precision, Brier and reliability bins on held-out probabilities. | Minimize weighted FP and FN loss on validation only. Freeze the threshold before independent testing. An infinite threshold defers every positive action. |
+
+### Results and validation
+
+The [public email counts](real-data/data/hillstrom_published_counts.csv) reproduce +.311 and +.681 percentage points versus holdout. The stronger arm's lower confidence bound is +.501 points. Compare that incremental volume times contribution per order with contact costs. Revalidate under current consent, frequency and margin conditions.
+
+In the separate seeded demonstration, 2,000 observations per arm at 10% baseline imply about 2.81 points MDE. The synthetic A/B interval crosses zero. A synthetic SDT contrast improves sensitivity while shifting criterion. These are simulation checks. The transformed synthetic scores are illustrative and require calibration before operational use.
+
+### Decision-cost study
+
+* For ad review, a missed unsupported claim can expose viewers to harm. Route borderline items to trained reviewers and measure overturns.
+* For medical AI, validate sensitivity and false alerts by site with clinician-adjudicated reference standards and prospective oversight. Require a safety floor before cost optimization.
+* For recommendations, compare missed negative feedback with unwanted suppression. Randomize a reversible control, preserve explicit opt-outs and monitor repeat complaints.
+
+**中文摘要**　把信号辨别力和决策偏好分开。先排查分流与时间泄漏，再比较统计区间、商业门槛和误判代价。公开实验复算与合成示例分开运行。
+
+
 **Reusable Python toolkit | Growth analytics · Experimentation · Behavioral science · UX research**
 
 An independent, AI-assisted portfolio toolkit for translating user behavior into measurable product decisions across international markets. Designed for authorized user-level data, with configurable synthetic market parameters, users and psychophysical trials for demonstration.

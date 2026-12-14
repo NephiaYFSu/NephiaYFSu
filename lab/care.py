@@ -38,6 +38,8 @@ def prepare(raw):
     ].copy()
     if d.note_id.dropna().duplicated().any() or d.analysis_listing_key.isna().any():
         raise ValueError("Review post/listing identity")
+    if not d.ai_use_observed.dropna().isin([0, 1]).all():
+        raise ValueError("Check AI evidence indicator")
     d["ai_positive"] = d.ai_use_observed.eq(1).astype(int)
     d["sales"] = d.product_sales_displayed.map(magnitude)
     if not d[signals].stack().isin([0, 1]).all():
@@ -174,3 +176,50 @@ def run(path, out):
         likes_observed=("likes", "count"),
         subtitles=("visible_subtitle_fragments", "count"),
     ).to_csv(out / "coverage.csv")
+    # Separate fragment-level screen. A timestamp marks a subtitle cue, never a shot boundary.
+    ads = d[d.platform.eq("Douyin")]
+    fragments = ads.visible_subtitle_fragments.dropna()
+    cues = {
+        "risk": "风险|危险|拉稀|呕吐|生病|伤害|便秘|感染",
+        "urgency": "赶紧|限时|马上|今天|最后",
+        "call_to_action": "下单|点击|直播间|小黄车|链接|快去",
+        "comparison": "别家|其他|普通|对比|不如",
+        "relief": "放心|安心|不再|缓解|改善",
+    }
+    rows = []
+    for label, pat in cues.items():
+        hits = fragments.str.count(pat)
+        rows.append(
+            dict(
+                cue=label,
+                observed=len(hits),
+                captures_with_hit=(hits > 0).sum(),
+                mentions=hits.sum(),
+            )
+        )
+    pairs = ads[["brand", "visible_subtitle_fragments"]].dropna()
+    hits = [
+        text.count(brand) for brand, text in pairs.itertuples(index=False, name=None)
+    ]
+    rows.append(
+        dict(
+            cue="exact_brand_string",
+            observed=len(hits),
+            captures_with_hit=sum(i > 0 for i in hits),
+            mentions=sum(hits),
+        )
+    )
+    pd.DataFrame(rows).to_csv(out / "subtitle_screen.csv", index=False)
+    codes = [
+        "text_problem_framing",
+        "visual_risk_appeal",
+        "text_competitor_negative_claim",
+        "promotional_urgency",
+        "text_implicit_care_pressure",
+    ]
+    matrix = x[codes].agg(["count", "sum"]).T
+    matrix.columns = ["reviewed", "positive"]
+    matrix["strict_overlap"] = (
+        x[codes].where(x.anxiety_strict.eq(1), axis=0).sum(min_count=1)
+    )
+    matrix.to_csv(out / "mechanisms.csv")

@@ -56,3 +56,31 @@ def test_holdout():
             assert d.day[i].max() < d.day[j].min()
         if name != "time":
             assert set(d.author_hash[i]).isdisjoint(d.author_hash[j])
+
+
+def test_synthetic_master():
+    d = pd.DataFrame(
+        dict(
+            sample_id=[1, 2],
+            note_id=[10, 20],
+            record_type=["candidate", "supplement"],
+            analysis_status="candidate",
+            analysis_listing_key="same",
+            product_sales_displayed="2k+",
+            ai_use_observed=None,
+            likes=20,
+            saves=1,
+            comments=0,
+            **{s: 0 for s in care.signals if s != "ai_positive"}
+        )
+    )
+    assert care.prepare(d).sales.tolist() == [2000]
+    d.loc[0, "comments"] = -1
+    with pytest.raises(ValueError):
+        care.prepare(d)
+
+
+def test_author_uncertainty():
+    assert red.author_interval(
+        pd.Series([1, -1, 1]), pd.Series(["a", "a", "b"])
+    ).tolist() == [1, 1]

@@ -58,6 +58,16 @@ def splits(d):
     )[0]
 
 
+def author_interval(errors, groups):
+    """Percentile uncertainty for MAE under author resampling in one test fold."""
+    g = errors.abs().groupby(groups).agg(["sum", "size"])
+    rng = np.random.default_rng(42)
+    values = g.to_numpy()
+    draws = [values[rng.integers(len(g), size=len(g))].sum(axis=0) for _ in range(1000)]
+    total, n = np.array(draws).T
+    return np.quantile(total / n, [0.025, 0.975])
+
+
 def run(path, out, review=None):
     d = clean(path)
     text = (
@@ -71,6 +81,10 @@ def run(path, out, review=None):
     )
     flags["unknown"] = flags.iloc[:, :6].sum(axis=1).eq(0).astype(int)
     if review:
+        from pathlib import Path
+
+        if Path(review).resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+            raise ValueError("Keep human review outside the public repository")
         sample = d.groupby("vertical").sample(12, random_state=42)
         sample[["note_id", "vertical", "title", "post_text", "tags"]].assign(
             human_task="", human_need=""
@@ -107,8 +121,22 @@ def run(path, out, review=None):
             )
         )
         topics = pd.DataFrame(m.transform(vec.transform(tokens))).add_prefix("topic")
-        cats = pd.get_dummies(d.vertical, prefix="vertical", dtype=int)
+        categories = sorted(d.vertical.iloc[tr].unique())
+        cats = pd.get_dummies(
+            pd.Categorical(d.vertical, categories=categories),
+            prefix="vertical",
+            dtype=int,
+        )
+        common = set(text.iloc[tr].str.strip()) - {""}
+        duplicate = text.iloc[te].str.strip().isin(common)
+        overlap = duplicate.sum()
+        if name != "time" and set(d.author_hash.iloc[tr]) & set(d.author_hash.iloc[te]):
+            raise ValueError("Author overlap")
+        if name != "author" and d.day.iloc[tr].max() >= d.day.iloc[te].min():
+            raise ValueError("Date overlap")
         X = pd.concat([features, cats, topics], axis=1).astype(float)
+        if name == "both":
+            descriptive_topics = topics.copy()
         mu = X.iloc[tr].mean()
         X = (X - mu) / X.iloc[tr].std().replace(0, 1)
         for label, model in [
@@ -130,12 +158,20 @@ def run(path, out, review=None):
             model.fit(X.iloc[tr], y.iloc[tr])
             pred = model.predict(X.iloc[te])
             err = pred - y.iloc[te]
+            low, high = author_interval(err, d.author_hash.iloc[te])
             scores.append(
                 dict(
                     split=name,
                     model=label,
                     train=len(tr),
                     test=len(te),
+                    mae_low=low,
+                    mae_high=high,
+                    exact_text_overlap=overlap,
+                    mae_excluding_repeat_text=err[~duplicate].abs().mean(),
+                    r2_excluding_repeat_text=r2_score(
+                        y.iloc[te][~duplicate], pred[~duplicate.to_numpy()]
+                    ),
                     mae=mean_absolute_error(y.iloc[te], pred),
                     rmse=root_mean_squared_error(y.iloc[te], pred),
                     r2=r2_score(y.iloc[te], pred),
@@ -176,7 +212,9 @@ def run(path, out, review=None):
         loglikes=y,
         length=np.log1p(d.post_text_length),
         month=d.day.dt.month,
-        topic=topics.idxmax(axis=1).where(topics.sum(axis=1) > 0, "unknown"),
+        topic=descriptive_topics.idxmax(axis=1).where(
+            descriptive_topics.sum(axis=1) > 0, "unknown"
+        ),
     )
     b = a[a.day.dt.year == 2026]
     reg = smf.ols(

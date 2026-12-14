@@ -47,3 +47,11 @@ Randomized discrete-choice task contrasting optional dock, accessory availabilit
 
 ## Research integrity
 Evidence comes from selected public reviews and retrospective product comparisons. The proposed interviews, reaction-time tasks and JND measurements form the next phase of the UX research protocol.
+
+## Moderator guide and decision rule
+
+Obtain consent for task observation separately from recording. Use a test account and synthetic home devices. No personal notifications or private household data. Ask participants to walk through their last device handoff. What prompted the switch? Where did they expect audio to continue? What would they check before buying a dock? Which alternative would they choose at the same price?
+
+Show one randomized purchase page before any demonstration. Have participants predict availability of playback, charging and controls after detachment. Score against a verified capability checklist, then observe an unassisted kitchen-timer task and room change. Record success, first incorrect action, time and a brief workload rating. Ask what surprised them after the task. Avoid teaching the second condition through the first for comprehension. Counterbalance motor trials separately.
+
+Pilot wording before powering a between-person test of correct capability predictions. Set the minimum useful improvement with support and design teams. Adopt the page only if the lower confidence limit clears that hurdle without increasing accessibility failures. For perception use randomized left/right forced choices with calibrated stimuli and participant-level uncertainty. Save consented trials privately, apart from aggregate ratings and calculated indices.

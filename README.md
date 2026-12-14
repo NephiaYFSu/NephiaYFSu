@@ -2,6 +2,8 @@
 
 **Behavioral Science · User Research · Data Insights · Growth Strategy**
 
+[Flagship research • decisions, executed notebook and reproducibility](RESEARCH.md)
+
 I study how people think, make decisions, and translate intentions into action. My work combines behavioral experiments, survey analysis, qualitative research, and hands-on community operations to turn human insights into practical decisions.
 
 ## Education

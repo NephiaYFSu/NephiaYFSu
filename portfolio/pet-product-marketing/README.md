@@ -20,6 +20,8 @@ Historical snapshots have 59 × 81, 98 × 130 and 104 × 154 records and fields.
 
 The primary platform has 83 captures. Only three of eight Douyin ads have likes. Hongguo is a placement view of the same inventory. Brand, seller and creator are separate entities. Post identity uses capture ID with a duplicate check on observed note IDs. Sparse IDs prevent exhaustive deduplication. Never sum engagement across reused creatives. A shot is an interval within one creative. Use one median per provisional listing for displayed sales, omitting mixed exposure groups among complete pairs. Rounded displays are magnitudes. Only two repeated listings vary in strict framing, too few for paired inference.
 
+[Narrative codes](../../results/mechanisms.csv) show problem framing in eight of 15 reviewed posts, with two also marked strict. Ordinary behavior needs independent context before calling it pathologized. The [subtitle screen](../../results/subtitle_screen.csv) finds urgency terms in two of eight eligible ad fragments. Zero exact brand hits among six known brands illustrate the limits of partial transcripts and spelling variants. The screen counts literal cues per capture. Only three eligible ads have additional timecodes.
+
 ### Results and product decisions
 
 [Strategy matrix](../../results/care.csv) · [Adjusted estimates](../../results/adjusted.csv) · [Interactive review](../../lab/dashboard.py)

@@ -9,8 +9,46 @@ import sys
 
 st.title("Advertising Intelligence")
 st.caption("Research screening • overlapping strategies • cumulative snapshot counts")
-if len(sys.argv) > 1:
-    d = prepare(pd.read_csv(sys.argv[1]))
+
+
+def synthetic():
+    import numpy as np
+
+    rng = np.random.default_rng(42)
+    size = 1200
+    return pd.DataFrame(
+        {
+            "platform": rng.choice(["Channel A", "Channel B"], size),
+            "analysis_product_stratum": rng.choice(["toys", "food"], size),
+            "post_format": rng.choice(["video", "image/text"], size),
+            "ai_evidence_level": rng.choice(
+                ["platform", "documented", "suspected", "unknown"], size
+            ),
+            **{
+                signal: rng.integers(0, 2, size)
+                for signal in signals
+                if signal != "ai_positive"
+            },
+            **{
+                metric: rng.poisson(rate, size)
+                for metric, rate in zip(["likes", "saves", "comments"], [100, 35, 20])
+            },
+        }
+    ).assign(
+        ai_positive=lambda x: x.ai_evidence_level.isin(
+            ["platform", "documented"]
+        ).astype(int)
+    )
+
+
+private = len(sys.argv) > 1
+if private or st.checkbox("Try filters on synthetic observations"):
+    if private:
+        st.info("Local research archive • restricted")
+        d = prepare(pd.read_csv(sys.argv[1]))
+    else:
+        st.warning("Synthetic demo • no measured outcomes")
+        d = synthetic()
     d["format"] = d.post_format.replace({"图文": "image/text", "视频": "video"}).fillna(
         "unclassified"
     )
@@ -44,7 +82,7 @@ else:
     st.dataframe(
         a[a.outcome == st.selectbox("Xiaohongshu outcome", a.outcome.unique())]
     )
-    st.info("Pass a local master for private filters.")
+    st.info("Only authorized local runs can filter the measured archive.")
 st.subheader("Review priority calculator")
 st.caption(
     "Judgment weights. Unknown codes span zero to full weight. No consumer outcomes used."

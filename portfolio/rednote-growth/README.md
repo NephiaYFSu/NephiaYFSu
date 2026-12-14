@@ -47,3 +47,7 @@ Obtain the original CSV from https://huggingface.co/datasets/FreshCrawl/rednote-
 ## Executed empirical analysis: 2026 China content growth & US retail
 
 [Actual-data analysis and reproducible code](../../toolkits/growth-experiment-toolkit/real-data/empirical-2026/README.md): 8,107 RedNote notes published in 2026 (author-clustered regression), US Census sector-quarter series through 2026Q3, and a historical Online Retail II benchmark (1,067,371 transaction lines scanned). Includes aggregate outputs.
+
+### Robustness check
+
+Each split has one test note whose nonempty cleaned title, body and tag combination occurs in training. In the joint split, excluding that match leaves forest MAE 2.522 and R² −.706. The full-fold MAE interval is 2.427–2.616 from 1,000 author bootstrap samples conditional on the trained model. This interval excludes refit and future distribution uncertainty.
