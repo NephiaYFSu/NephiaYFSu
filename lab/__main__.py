@@ -5,7 +5,7 @@ from pathlib import Path
 from importlib import import_module
 
 p = argparse.ArgumentParser()
-p.add_argument("project", choices=["care", "red"])
+p.add_argument("project", choices=["care", "red", "retail", "market", "pixel"])
 p.add_argument("input", type=Path)
 p.add_argument("--out", type=Path, default=Path("results"))
 args = p.parse_args()
