@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从收藏到选购 · 规格匹配测试</title>
+<style>body{max-width:42rem;margin:3rem auto;padding:0 1rem;font:18px/1.6 system-ui;color:#203329;background:#f7f6f1}section{background:white;border:1px solid #ccd4ca;border-radius:12px;padding:1.4rem;margin:1rem 0}button,select{font:inherit;padding:.45rem .8rem;margin:.25rem}button{background:#215842;color:white;border:0;border-radius:6px;cursor:pointer}small{color:#486052}</style>
+<h1>从收藏到选购</h1><p>独立研究原型 · 模拟商品任务</p>
+<section><strong>你收藏了一条阳台浇花笔记。</strong><p>现在想找一根至少 25 米、最长 30 米的水管。你会选哪款？</p><button id="begin">从收藏进入商品搜索</button></section>
+<section id="shop" hidden><h2>可选商品</h2><label id="filter" hidden>按长度筛选 <select id="length"><option value="">全部</option><option>15</option><option>25</option><option>50</option></select> 米</label><div id="products"></div></section>
+<p id="result" aria-live="polite"></p><button id="download" hidden>导出本次匿名任务记录</button>
+<script>
+const el = id => document.getElementById(id);
+const condition = crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'length_filter' : 'control';
+const sizes = [15, 50, 25];
+let start, record;
+function render() {
+  const box = el('products');
+  box.replaceChildren();
+  for (const size of sizes) {
+    if (el('length').value && Number(el('length').value) !== size) continue;
+    const button = document.createElement('button');
+    button.textContent = '选择 ' + size + ' 米水管';
+    button.onclick = () => {
+      record = {condition, selected_metres:size, correct:size === 25, elapsed_ms:Math.round(performance.now()-start), filter_used:filterUsed};
+      el('shop').hidden = true;
+      el('result').textContent = record.correct ? '选对了，这款符合长度要求。' : '这款超出或未达到所需长度。';
+      el('download').hidden = false;
+    };
+    box.append(button);
+  }
+}
+let filterUsed = false;
+el('length').onchange = () => { filterUsed = true; render(); };
+el('begin').onclick = () => {el('begin').disabled=true; el('shop').hidden=false; el('filter').hidden=condition==='control'; start=performance.now(); render();};
+el('download').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  const a=document.createElement('a'); a.href=url; a.download='task-result.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script></html>
